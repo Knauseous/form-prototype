@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Form</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #2563EB;
+  --accent-light: #DBEAFE;
+  --bg: #FFFFFF;
+  --text: #111827;
+  --text-secondary: #6B7280;
+  --text-placeholder: #9CA3AF;
+  --border: #E5E7EB;
+  --border-light: #F3F4F6;
+  --danger: #DC2626;
+  --success: #059669;
+  --radius: 8px;
+  --header-h: 48px;
+  --tab-h: 60px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  padding-top: var(--header-h);
+  padding-bottom: calc(var(--tab-h) + var(--safe-bottom));
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 100;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.header-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
+.header-back {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 16px;
+  padding: 4px 8px 4px 0;
+  cursor: pointer;
+  display: none;
+}
+
+.header-back.visible { display: inline-block; }
+
+/* Tab bar */
+.tab-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: calc(var(--tab-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 4px 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-btn.active { color: var(--accent); }
+
+.tab-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page containers */
+.page {
+  display: none;
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.page.active { display: block; }
+
+/* Section styling */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Form fields */
+.field {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.field-ref {
+  font-size: 12px;
+  color: var(--text-placeholder);
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.field-row input[type="number"],
+.field-row input[type="text"] {
+  flex: 1;
+}
+
+input[type="number"],
+input[type="text"],
+textarea,
+input[type="date"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.note-input {
+  margin-top: 4px;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
+/* Unit label */
+.unit-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 28px;
+}
+
+/* Subjective scale */
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.scale-anchor {
+  font-size: 11px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  width: 50px;
+}
+
+.scale-anchor.right { text-align: right; }
+
+.scale-circles {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex: 1;
+}
+
+.scale-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.scale-circle.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Photo slots */
+.photo-slots {
+  display: flex;
+  gap: 10px;
+}
+
+.photo-slot {
+  flex: 1;
+  aspect-ratio: 3/4;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  background: var(--border-light);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.photo-slot-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  z-index: 1;
+}
+
+.photo-slot-icon {
+  font-size: 24px;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+.photo-slot.has-photo .photo-slot-label,
+.photo-slot.has-photo .photo-slot-icon {
+  display: none;
+}
+
+.photo-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.photo-slot.has-photo .photo-remove { display: flex; }
+
+/* Garment fit */
+.fit-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fit-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fit-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.fit-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fit-option.selected .fit-radio {
+  border-color: var(--accent);
+}
+
+.fit-option.selected .fit-radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.fit-label {
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+
+.btn:active { opacity: 0.8; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--border-light);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 14px;
+  width: auto;
+}
+
+.btn + .btn { margin-top: 8px; }
+
+/* History list */
+.history-list {
+  list-style: none;
+}
+
+.history-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.history-item:active { background: var(--border-light); }
+
+.history-week {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.history-date {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.history-summary {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Detail view */
+.detail-section {
+  margin-bottom: 20px;
+}
+
+.detail-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.detail-label { color: var(--text-secondary); }
+.detail-value { font-weight: 500; }
+
+.detail-photos {
+  display: flex;
+  gap: 8px;
+}
+
+.detail-photo {
+  flex: 1;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-photo-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  padding: 2px;
+}
+
+/* Photo comparison */
+.pose-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pose-tab {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  cursor: pointer;
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pose-tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.photo-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.photo-scroll-item {
+  flex-shrink: 0;
+  width: 55vw;
+  max-width: 260px;
+  scroll-snap-align: start;
+}
+
+.photo-scroll-item img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.photo-scroll-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Fullscreen photo */
+.fullscreen-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.fullscreen-overlay.visible {
+  display: flex;
+}
+
+.fullscreen-overlay img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  touch-action: pinch-zoom;
+}
+
+.fullscreen-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 201;
+}
+
+.fullscreen-label {
+  color: #fff;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Review */
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0 16px;
+}
+
+.review-table th,
+.review-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.review-change {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.review-change .arrow {
+  font-weight: 600;
+}
+
+/* Settings */
+.setting-group {
+  margin-bottom: 20px;
+}
+
+.setting-label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Warning banner */
+.warning-banner {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #92400E;
+  margin-bottom: 16px;
+}
+
+/* Confirmation toast */
+.toast {
+  position: fixed;
+  bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--success);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 150;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.toast.visible { opacity: 1; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* Strength row */
+.strength-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.strength-row .field-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Misc */
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.text-center { text-align: center; }
+.text-sm { font-size: 14px; }
+.text-muted { color: var(--text-secondary); }
+
+.inline-flex { display: inline-flex; gap: 8px; align-items: center; }
+
+.draft-indicator {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-left: auto;
+}
+
+/* Duplicate warning */
+.dup-warning {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #92400E;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.dup-warning.visible { display: block; }
+
+/* Share buttons row */
+.share-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-btns .btn { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <button class="header-back" id="headerBack" onclick="goBack()">&#8249; Back</button>
+  <span class="header-title">Form</span>
+  <span class="header-subtitle" id="headerSubtitle">Check-in</span>
+  <span class="draft-indicator" id="draftIndicator" style="display:none;">Draft saved</span>
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="checkin" onclick="switchTab('checkin')">
+    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+    Check-in
+  </button>
+  <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+    <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    History
+  </button>
+  <button class="tab-btn" data-tab="review" onclick="switchTab('review')">
+    <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+    Review
+  </button>
+  <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+    <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+    Settings
+  </button>
+</div>
+
+<!-- Fullscreen photo overlay -->
+<div class="fullscreen-overlay" id="fullscreenOverlay" onclick="closeFullscreen()">
+  <button class="fullscreen-close" onclick="closeFullscreen()">&times;</button>
+  <img id="fullscreenImg" src="" alt="Full screen photo">
+  <div class="fullscreen-label" id="fullscreenLabel"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== CHECK-IN PAGE ==================== -->
+<div class="page active" id="page-checkin">
+
+  <!-- Week selector for backfilling -->
+  <div class="section">
+    <div class="section-title">Check-in week</div>
+    <div class="field">
+      <label class="field-label">Which week is this check-in for?</label>
+      <select id="weekSelector" onchange="onWeekSelectorChange()"></select>
+    </div>
+  </div>
+
+  <div class="dup-warning" id="dupWarning">
+    You already submitted a check-in for this week. Submitting again will update it.
+  </div>
+
+  <!-- Measurements -->
+  <div class="section">
+    <div class="section-title">Measurements</div>
+    <div class="field">
+      <label class="field-label">Weight <span class="unit-label" id="weightUnitLabel">(kg)</span></label>
+      <div class="field-ref" id="ref-weight"></div>
+      <input type="number" id="f-weight" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Waist <span class="unit-label" id="waistUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-waist"></div>
+      <input type="number" id="f-waist" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Hips <span class="unit-label" id="hipsUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-hips"></div>
+      <input type="number" id="f-hips" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Chest <span class="unit-label" id="chestUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-chest"></div>
+      <input type="number" id="f-chest" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Thigh <span class="unit-label" id="thighUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-thigh"></div>
+      <input type="number" id="f-thigh" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Bicep <span class="unit-label" id="bicepUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-bicep"></div>
+      <input type="number" id="f-bicep" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+    <div class="field">
+      <label class="field-label">Calf <span class="unit-label" id="calfUnitLabel">(cm)</span></label>
+      <div class="field-ref" id="ref-calf"></div>
+      <input type="number" id="f-calf" step="0.1" inputmode="decimal" placeholder="Optional">
+    </div>
+  </div>
+
+  <!-- Wearable Data -->
+  <div class="section">
+    <div class="section-title">Wearable Data</div>
+    <div class="field">
+      <label class="field-label">Avg HR during sleep (Oura) <span class="unit-label">(bpm)</span></label>
+      <div class="field-ref" id="ref-hr"></div>
+      <input type="number" id="f-hr" step="1" inputmode="numeric" placeholder="Optional">
+      <input type="text" class="note-input" id="f-hr-note" placeholder="Note (optional)">
+    </div>
+    <div class="field">
+      <label class="field-label">Avg HRV (Oura) <span class="unit-label">(ms)</span></label>
+      <div class="field-ref" id="ref-hrv"></div>
+      <input type="number" id="f-hrv" step="1" inputmode="numeric" placeholder="Optional">
+      <input type="text" class="note-input" id="f-hrv-note" placeholder="Note (optional)">
+    </div>
+    <div class="field">
+      <label class="field-label">Avg hours of sleep</label>
+      <div class="field-ref" id="ref-sleep"></div>
+      <input type="number" id="f-sleep" step="0.1" inputmode="decimal" placeholder="Optional">
+      <input type="text" class="note-input" id="f-sleep-note" placeholder="Note (optional)">
+    </div>
+  </div>
+
+  <!-- Subjective -->
+  <div class="section">
+    <div class="section-title">Subjective</div>
+    <div class="field">
+      <label class="field-label">Sleep quality</label>
+      <div class="field-ref" id="ref-sleepQuality"></div>
+      <div class="scale-row">
+        <span class="scale-anchor">Low (1)</span>
+        <div class="scale-circles" id="scale-sleepQuality">
+          <div class="scale-circle" data-val="1" onclick="setScale('sleepQuality',1)">1</div>
+          <div class="scale-circle" data-val="2" onclick="setScale('sleepQuality',2)">2</div>
+          <div class="scale-circle" data-val="3" onclick="setScale('sleepQuality',3)">3</div>
+          <div class="scale-circle" data-val="4" onclick="setScale('sleepQuality',4)">4</div>
+          <div class="scale-circle" data-val="5" onclick="setScale('sleepQuality',5)">5</div>
+        </div>
+        <span class="scale-anchor right">High (5)</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Soreness between training days</label>
+      <div class="field-ref" id="ref-soreness"></div>
+      <div class="scale-row">
+        <span class="scale-anchor">Low (1)</span>
+        <div class="scale-circles" id="scale-soreness">
+          <div class="scale-circle" data-val="1" onclick="setScale('soreness',1)">1</div>
+          <div class="scale-circle" data-val="2" onclick="setScale('soreness',2)">2</div>
+          <div class="scale-circle" data-val="3" onclick="setScale('soreness',3)">3</div>
+          <div class="scale-circle" data-val="4" onclick="setScale('soreness',4)">4</div>
+          <div class="scale-circle" data-val="5" onclick="setScale('soreness',5)">5</div>
+        </div>
+        <span class="scale-anchor right">High (5)</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Nutrition adherence</label>
+      <div class="field-ref" id="ref-nutrition"></div>
+      <div class="scale-row">
+        <span class="scale-anchor">Low (1)</span>
+        <div class="scale-circles" id="scale-nutrition">
+          <div class="scale-circle" data-val="1" onclick="setScale('nutrition',1)">1</div>
+          <div class="scale-circle" data-val="2" onclick="setScale('nutrition',2)">2</div>
+          <div class="scale-circle" data-val="3" onclick="setScale('nutrition',3)">3</div>
+          <div class="scale-circle" data-val="4" onclick="setScale('nutrition',4)">4</div>
+          <div class="scale-circle" data-val="5" onclick="setScale('nutrition',5)">5</div>
+        </div>
+        <span class="scale-anchor right">High (5)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strength -->
+  <div class="section">
+    <div class="section-title">Strength</div>
+    <div class="field">
+      <label class="field-label">Sumo Deadlift</label>
+      <div class="field-ref" id="ref-sumo"></div>
+      <div class="strength-row">
+        <div>
+          <div class="field-label">Load <span class="unit-label strength-unit">(kg)</span></div>
+          <input type="number" id="f-sumo-load" step="0.5" inputmode="decimal" placeholder="-">
+        </div>
+        <div>
+          <div class="field-label">Sets</div>
+          <input type="number" id="f-sumo-sets" step="1" inputmode="numeric" placeholder="-">
+        </div>
+        <div>
+          <div class="field-label">Reps</div>
+          <input type="number" id="f-sumo-reps" step="1" inputmode="numeric" placeholder="-">
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Back Squat</label>
+      <div class="field-ref" id="ref-squat"></div>
+      <div class="strength-row">
+        <div>
+          <div class="field-label">Load <span class="unit-label strength-unit">(kg)</span></div>
+          <input type="number" id="f-squat-load" step="0.5" inputmode="decimal" placeholder="-">
+        </div>
+        <div>
+          <div class="field-label">Sets</div>
+          <input type="number" id="f-squat-sets" step="1" inputmode="numeric" placeholder="-">
+        </div>
+        <div>
+          <div class="field-label">Reps</div>
+          <input type="number" id="f-squat-reps" step="1" inputmode="numeric" placeholder="-">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photos -->
+  <div class="section">
+    <div class="section-title">Photos</div>
+    <div class="photo-slots">
+      <div class="photo-slot" id="photo-front" onclick="capturePhoto('front')">
+        <span class="photo-slot-icon">+</span>
+        <span class="photo-slot-label">Front</span>
+        <img id="photo-front-img" src="" alt="">
+        <button class="photo-remove" onclick="event.stopPropagation();removePhoto('front')">&times;</button>
+      </div>
+      <div class="photo-slot" id="photo-side" onclick="capturePhoto('side')">
+        <span class="photo-slot-icon">+</span>
+        <span class="photo-slot-label">Side</span>
+        <img id="photo-side-img" src="" alt="">
+        <button class="photo-remove" onclick="event.stopPropagation();removePhoto('side')">&times;</button>
+      </div>
+      <div class="photo-slot" id="photo-back" onclick="capturePhoto('back')">
+        <span class="photo-slot-icon">+</span>
+        <span class="photo-slot-label">Back</span>
+        <img id="photo-back-img" src="" alt="">
+        <button class="photo-remove" onclick="event.stopPropagation();removePhoto('back')">&times;</button>
+      </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none">
+  </div>
+
+  <!-- Garment Benchmark -->
+  <div class="section">
+    <div class="section-title">Garment Benchmark</div>
+    <div class="field">
+      <label class="field-label">Garment</label>
+      <input type="text" id="f-garment-name" placeholder="e.g. Levi's 501 32">
+    </div>
+    <div class="field">
+      <label class="field-label">Fit</label>
+      <div class="field-ref" id="ref-garmentFit"></div>
+      <div class="fit-options" id="fitOptions">
+        <div class="fit-option" data-val="1" onclick="setFit(1)"><div class="fit-radio"></div><span class="fit-label">1. Cannot pull on</span></div>
+        <div class="fit-option" data-val="2" onclick="setFit(2)"><div class="fit-radio"></div><span class="fit-label">2. Cannot fasten</span></div>
+        <div class="fit-option" data-val="3" onclick="setFit(3)"><div class="fit-radio"></div><span class="fit-label">3. Partially fastens</span></div>
+        <div class="fit-option" data-val="4" onclick="setFit(4)"><div class="fit-radio"></div><span class="fit-label">4. Fully fastens but uncomfortable</span></div>
+        <div class="fit-option" data-val="5" onclick="setFit(5)"><div class="fit-radio"></div><span class="fit-label">5. Comfortable</span></div>
+        <div class="fit-option" data-val="6" onclick="setFit(6)"><div class="fit-radio"></div><span class="fit-label">6. Loose</span></div>
+        <div class="fit-option" data-val="0" onclick="setFit(0)"><div class="fit-radio"></div><span class="fit-label">Not tried</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Note</label>
+      <textarea id="f-garment-note" rows="2" placeholder="Optional note about garment fit"></textarea>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="section">
+    <div class="section-title">Notes</div>
+    <textarea id="f-notes" rows="3" placeholder="Free-text notes (optional)"></textarea>
+  </div>
+
+  <!-- Submit -->
+  <button class="btn btn-primary" id="submitBtn" onclick="submitCheckin()">Submit Check-in</button>
+  <div class="text-center mt-8 text-sm text-muted" id="currentWeekLabel"></div>
+</div>
+
+<!-- ==================== HISTORY PAGE ==================== -->
+<div class="page" id="page-history">
+  <div id="historyContent"></div>
+</div>
+
+<!-- ==================== HISTORY DETAIL (sub-page) ==================== -->
+<div class="page" id="page-history-detail">
+  <div id="historyDetailContent"></div>
+</div>
+
+<!-- ==================== REVIEW PAGE ==================== -->
+<div class="page" id="page-review">
+  <div id="reviewContent"></div>
+</div>
+
+<!-- ==================== PHOTO COMPARISON (sub-page) ==================== -->
+<div class="page" id="page-photos">
+  <div class="pose-tabs">
+    <div class="pose-tab active" data-pose="front" onclick="setPose('front')">Front</div>
+    <div class="pose-tab" data-pose="side" onclick="setPose('side')">Side</div>
+    <div class="pose-tab" data-pose="back" onclick="setPose('back')">Back</div>
+  </div>
+  <div id="photoComparisonContent"></div>
+</div>
+
+<!-- ==================== SETTINGS PAGE ==================== -->
+<div class="page" id="page-settings">
+
+  <div class="setting-group">
+    <label class="setting-label">Units</label>
+    <div class="toggle-row">
+      <button class="toggle-btn active" id="unitMetric" onclick="setUnit('metric')">Metric (kg/cm)</button>
+      <button class="toggle-btn" id="unitImperial" onclick="setUnit('imperial')">Imperial (lb/in)</button>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <label class="setting-label">Garment name</label>
+    <input type="text" id="s-garment-name" placeholder="e.g. Levi's 501 32" oninput="saveSettings()">
+  </div>
+
+  <div class="setting-group">
+    <label class="setting-label">Week 1 start date (Sunday)</label>
+    <input type="date" id="s-week-start" onchange="saveSettings()">
+  </div>
+
+  <div class="section" style="margin-top:32px">
+    <div class="section-title">Backup &amp; Restore</div>
+    <div class="warning-banner">Browser storage can be cleared. Back up weekly after each check-in.</div>
+    <button class="btn btn-secondary" onclick="exportBackup()">Download Backup</button>
+    <button class="btn btn-secondary" onclick="document.getElementById('restoreInput').click()">Restore from Backup</button>
+    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="importBackup(event)">
+  </div>
+
+  <div class="section" style="margin-top:32px">
+    <div class="section-title">Danger Zone</div>
+    <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+  </div>
+</div>
+
+
+<script>
+// =====================================================================
+// IndexedDB Wrapper
+// =====================================================================
+const DB_NAME = 'FormApp';
+const DB_VERSION = 1;
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('checkins')) {
+        d.createObjectStore('checkins', { keyPath: 'weekNum' });
+      }
+      if (!d.objectStoreNames.contains('settings')) {
+        d.createObjectStore('settings', { keyPath: 'key' });
+      }
+      if (!d.objectStoreNames.contains('draft')) {
+        d.createObjectStore('draft', { keyPath: 'key' });
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbPut(store, data) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(data);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbGet(store, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbGetAll(store) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbDelete(store, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+
+function dbClear(store) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e.target.error);
+  });
+}
+
+// =====================================================================
+// App State
+// =====================================================================
+let settings = {
+  unit: 'metric',
+  garmentName: '',
+  weekStart: ''
+};
+
+let currentDraft = {};
+let checkins = [];
+let navStack = [];
+let currentPhotoTarget = null;
+let currentPose = 'front';
+
+const FIT_LABELS = [
+  'Not tried',
+  'Cannot pull on',
+  'Cannot fasten',
+  'Partially fastens',
+  'Fully fastens but uncomfortable',
+  'Comfortable',
+  'Loose'
+];
+
+const MEASUREMENT_FIELDS = ['weight','waist','hips','chest','thigh','bicep','calf'];
+const WEARABLE_FIELDS = ['hr','hrv','sleep'];
+const SUBJECTIVE_FIELDS = ['sleepQuality','soreness','nutrition'];
+const STRENGTH_EXERCISES = ['sumo','squat'];
+const PHOTO_POSES = ['front','side','back'];
+
+// =====================================================================
+// Settings
+// =====================================================================
+async function loadSettings() {
+  const s = await dbGet('settings', 'main');
+  if (s) {
+    settings = { ...settings, ...s.value };
+  }
+  if (!settings.weekStart) {
+    // Default to next Sunday
+    const now = new Date();
+    const day = now.getDay();
+    const diff = day === 0 ? 0 : 7 - day;
+    const nextSun = new Date(now);
+    nextSun.setDate(now.getDate() + diff);
+    settings.weekStart = formatDateISO(nextSun);
+  }
+  applySettings();
+}
+
+function applySettings() {
+  const wUnit = settings.unit === 'metric' ? 'kg' : 'lb';
+  const lUnit = settings.unit === 'metric' ? 'cm' : 'in';
+
+  document.getElementById('weightUnitLabel').textContent = `(${wUnit})`;
+  ['waist','hips','chest','thigh','bicep','calf'].forEach(f => {
+    document.getElementById(f + 'UnitLabel').textContent = `(${lUnit})`;
+  });
+  document.querySelectorAll('.strength-unit').forEach(el => {
+    el.textContent = `(${wUnit})`;
+  });
+
+  document.getElementById('unitMetric').classList.toggle('active', settings.unit === 'metric');
+  document.getElementById('unitImperial').classList.toggle('active', settings.unit === 'imperial');
+
+  document.getElementById('s-garment-name').value = settings.garmentName || '';
+  document.getElementById('s-week-start').value = settings.weekStart || '';
+
+  if (settings.garmentName) {
+    document.getElementById('f-garment-name').value = settings.garmentName;
+  }
+}
+
+async function saveSettings() {
+  settings.garmentName = document.getElementById('s-garment-name').value;
+  settings.weekStart = document.getElementById('s-week-start').value;
+  await dbPut('settings', { key: 'main', value: settings });
+  applySettings();
+}
+
+function setUnit(unit) {
+  settings.unit = unit;
+  saveSettings();
+}
+
+// =====================================================================
+// Week Calculation
+// =====================================================================
+function getWeekNum(date) {
+  if (!settings.weekStart) return 1;
+  const start = new Date(settings.weekStart + 'T00:00:00');
+  const d = date ? new Date(date) : new Date();
+  const diff = d.getTime() - start.getTime();
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  return Math.max(1, Math.floor(days / 7) + 1);
+}
+
+function getWeekStartDate(weekNum) {
+  if (!settings.weekStart) return new Date();
+  const start = new Date(settings.weekStart + 'T00:00:00');
+  const d = new Date(start);
+  d.setDate(d.getDate() + (weekNum - 1) * 7);
+  return d;
+}
+
+function formatDateISO(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function formatDateShort(d) {
+  if (typeof d === 'string') d = new Date(d);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+
+// =====================================================================
+// Draft Management
+// =====================================================================
+let draftTimer = null;
+
+function scheduleDraftSave() {
+  if (draftTimer) clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraft, 500);
+}
+
+async function saveDraft() {
+  const data = gatherFormData();
+  currentDraft = data;
+  await dbPut('draft', { key: 'current', value: data });
+  const ind = document.getElementById('draftIndicator');
+  ind.style.display = 'inline';
+  setTimeout(() => { ind.style.display = 'none'; }, 1500);
+}
+
+async function loadDraft() {
+  const d = await dbGet('draft', 'current');
+  if (d && d.value) {
+    currentDraft = d.value;
+    populateForm(d.value);
+  }
+}
+
+async function clearDraft() {
+  currentDraft = {};
+  await dbDelete('draft', 'current');
+}
+
+// =====================================================================
+// Form Data
+// =====================================================================
+function gatherFormData() {
+  const data = {};
+
+  // Measurements
+  MEASUREMENT_FIELDS.forEach(f => {
+    const v = document.getElementById('f-' + f).value;
+    if (v !== '') data[f] = parseFloat(v);
+  });
+
+  // Wearable
+  WEARABLE_FIELDS.forEach(f => {
+    const v = document.getElementById('f-' + f).value;
+    if (v !== '') data[f] = parseFloat(v);
+    const n = document.getElementById('f-' + f + '-note').value;
+    if (n) data[f + 'Note'] = n;
+  });
+
+  // Subjective
+  SUBJECTIVE_FIELDS.forEach(f => {
+    if (currentDraft[f] !== undefined) data[f] = currentDraft[f];
+  });
+
+  // Strength
+  STRENGTH_EXERCISES.forEach(ex => {
+    const load = document.getElementById('f-' + ex + '-load').value;
+    const sets = document.getElementById('f-' + ex + '-sets').value;
+    const reps = document.getElementById('f-' + ex + '-reps').value;
+    if (load || sets || reps) {
+      data[ex] = {
+        load: load ? parseFloat(load) : null,
+        sets: sets ? parseInt(sets) : null,
+        reps: reps ? parseInt(reps) : null
+      };
+    }
+  });
+
+  // Photos
+  PHOTO_POSES.forEach(pose => {
+    if (currentDraft['photo_' + pose]) {
+      data['photo_' + pose] = currentDraft['photo_' + pose];
+    }
+  });
+
+  // Garment
+  const gName = document.getElementById('f-garment-name').value;
+  if (gName) data.garmentName = gName;
+  if (currentDraft.garmentFit !== undefined) data.garmentFit = currentDraft.garmentFit;
+  const gNote = document.getElementById('f-garment-note').value;
+  if (gNote) data.garmentNote = gNote;
+
+  // Notes
+  const notes = document.getElementById('f-notes').value;
+  if (notes) data.notes = notes;
+
+  data.unit = settings.unit;
+
+  return data;
+}
+
+function populateForm(data) {
+  if (!data) return;
+
+  MEASUREMENT_FIELDS.forEach(f => {
+    if (data[f] !== undefined) document.getElementById('f-' + f).value = data[f];
+  });
+
+  WEARABLE_FIELDS.forEach(f => {
+    if (data[f] !== undefined) document.getElementById('f-' + f).value = data[f];
+    if (data[f + 'Note']) document.getElementById('f-' + f + '-note').value = data[f + 'Note'];
+  });
+
+  SUBJECTIVE_FIELDS.forEach(f => {
+    if (data[f] !== undefined) {
+      currentDraft[f] = data[f];
+      updateScaleUI(f, data[f]);
+    }
+  });
+
+  STRENGTH_EXERCISES.forEach(ex => {
+    if (data[ex]) {
+      if (data[ex].load != null) document.getElementById('f-' + ex + '-load').value = data[ex].load;
+      if (data[ex].sets != null) document.getElementById('f-' + ex + '-sets').value = data[ex].sets;
+      if (data[ex].reps != null) document.getElementById('f-' + ex + '-reps').value = data[ex].reps;
+    }
+  });
+
+  PHOTO_POSES.forEach(pose => {
+    if (data['photo_' + pose]) {
+      currentDraft['photo_' + pose] = data['photo_' + pose];
+      showPhotoPreview(pose, data['photo_' + pose]);
+    }
+  });
+
+  if (data.garmentName) {
+    document.getElementById('f-garment-name').value = data.garmentName;
+  }
+  if (data.garmentFit !== undefined) {
+    currentDraft.garmentFit = data.garmentFit;
+    updateFitUI(data.garmentFit);
+  }
+  if (data.garmentNote) {
+    document.getElementById('f-garment-note').value = data.garmentNote;
+  }
+  if (data.notes) {
+    document.getElementById('f-notes').value = data.notes;
+  }
+}
+
+function clearForm() {
+  MEASUREMENT_FIELDS.forEach(f => { document.getElementById('f-' + f).value = ''; });
+  WEARABLE_FIELDS.forEach(f => {
+    document.getElementById('f-' + f).value = '';
+    document.getElementById('f-' + f + '-note').value = '';
+  });
+  SUBJECTIVE_FIELDS.forEach(f => {
+    delete currentDraft[f];
+    updateScaleUI(f, null);
+  });
+  STRENGTH_EXERCISES.forEach(ex => {
+    document.getElementById('f-' + ex + '-load').value = '';
+    document.getElementById('f-' + ex + '-sets').value = '';
+    document.getElementById('f-' + ex + '-reps').value = '';
+  });
+  PHOTO_POSES.forEach(pose => {
+    delete currentDraft['photo_' + pose];
+    hidePhotoPreview(pose);
+  });
+  document.getElementById('f-garment-note').value = '';
+  document.getElementById('f-notes').value = '';
+  delete currentDraft.garmentFit;
+  updateFitUI(null);
+}
+
+// =====================================================================
+// Scale & Fit UI
+// =====================================================================
+function setScale(field, val) {
+  currentDraft[field] = val;
+  updateScaleUI(field, val);
+  scheduleDraftSave();
+}
+
+function updateScaleUI(field, val) {
+  const container = document.getElementById('scale-' + field);
+  if (!container) return;
+  container.querySelectorAll('.scale-circle').forEach(c => {
+    c.classList.toggle('selected', parseInt(c.dataset.val) === val);
+  });
+}
+
+function setFit(val) {
+  currentDraft.garmentFit = val;
+  updateFitUI(val);
+  scheduleDraftSave();
+}
+
+function updateFitUI(val) {
+  document.querySelectorAll('#fitOptions .fit-option').forEach(opt => {
+    opt.classList.toggle('selected', parseInt(opt.dataset.val) === val);
+  });
+}
+
+// =====================================================================
+// Photo Handling
+// =====================================================================
+function capturePhoto(pose) {
+  currentPhotoTarget = pose;
+  const input = document.getElementById('photoInput');
+  input.value = '';
+  // Do not set capture attribute - let user choose camera or photo library
+  input.removeAttribute('capture');
+  input.click();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('photoInput').addEventListener('change', handlePhotoSelect);
+});
+
+function handlePhotoSelect(e) {
+  const file = e.target.files[0];
+  if (!file || !currentPhotoTarget) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    // Strip EXIF by drawing through canvas
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxDim = 1200;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      currentDraft['photo_' + currentPhotoTarget] = dataUrl;
+      showPhotoPreview(currentPhotoTarget, dataUrl);
+      scheduleDraftSave();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function showPhotoPreview(pose, dataUrl) {
+  const slot = document.getElementById('photo-' + pose);
+  const img = document.getElementById('photo-' + pose + '-img');
+  img.src = dataUrl;
+  slot.classList.add('has-photo');
+}
+
+function hidePhotoPreview(pose) {
+  const slot = document.getElementById('photo-' + pose);
+  const img = document.getElementById('photo-' + pose + '-img');
+  img.src = '';
+  slot.classList.remove('has-photo');
+}
+
+function removePhoto(pose) {
+  delete currentDraft['photo_' + pose];
+  hidePhotoPreview(pose);
+  scheduleDraftSave();
+}
+
+// =====================================================================
+// Reference Values (previous week)
+// =====================================================================
+function showRefValues() {
+  const sorted = [...checkins].sort((a, b) => b.weekNum - a.weekNum);
+  const prev = sorted[0]; // most recent
+  if (!prev) return;
+
+  const wUnit = prev.unit === 'imperial' ? 'lb' : 'kg';
+  const lUnit = prev.unit === 'imperial' ? 'in' : 'cm';
+
+  MEASUREMENT_FIELDS.forEach(f => {
+    const el = document.getElementById('ref-' + f);
+    if (prev[f] !== undefined) {
+      const unit = f === 'weight' ? wUnit : lUnit;
+      el.textContent = `Previous: ${prev[f]} ${unit}`;
+    } else {
+      el.textContent = '';
+    }
+  });
+
+  const wLabels = { hr: 'bpm', hrv: 'ms', sleep: 'hrs' };
+  WEARABLE_FIELDS.forEach(f => {
+    const el = document.getElementById('ref-' + f);
+    if (prev[f] !== undefined) {
+      el.textContent = `Previous: ${prev[f]} ${wLabels[f]}`;
+    } else {
+      el.textContent = '';
+    }
+  });
+
+  SUBJECTIVE_FIELDS.forEach(f => {
+    const el = document.getElementById('ref-' + f);
+    if (prev[f] !== undefined) {
+      el.textContent = `Previous: ${prev[f]}/5`;
+    } else {
+      el.textContent = '';
+    }
+  });
+
+  STRENGTH_EXERCISES.forEach(ex => {
+    const el = document.getElementById('ref-' + ex);
+    if (prev[ex]) {
+      const p = prev[ex];
+      el.textContent = `Previous: ${p.load || '-'}${wUnit} x ${p.sets || '-'}s x ${p.reps || '-'}r`;
+    } else {
+      el.textContent = '';
+    }
+  });
+
+  const gfEl = document.getElementById('ref-garmentFit');
+  if (prev.garmentFit !== undefined) {
+    gfEl.textContent = `Previous: ${FIT_LABELS[prev.garmentFit]}`;
+  } else {
+    gfEl.textContent = '';
+  }
+}
+
+// =====================================================================
+// Week Selector (backfill support)
+// =====================================================================
+let selectedWeekNum = null;
+
+function populateWeekSelector() {
+  const sel = document.getElementById('weekSelector');
+  const currentWeek = getWeekNum();
+  // Show weeks 1 through current week + allow one ahead
+  const maxWeek = currentWeek + 1;
+  let html = '';
+  for (let w = 1; w <= maxWeek; w++) {
+    const dateStr = formatDateShort(getWeekStartDate(w));
+    const isCurrent = (w === currentWeek);
+    html += `<option value="${w}"${isCurrent ? ' selected' : ''}>Week ${w} — ${dateStr}${isCurrent ? ' (current)' : ''}</option>`;
+  }
+  sel.innerHTML = html;
+  selectedWeekNum = currentWeek;
+}
+
+function onWeekSelectorChange() {
+  const sel = document.getElementById('weekSelector');
+  selectedWeekNum = parseInt(sel.value);
+  // Clear form and load existing data for the selected week if any
+  clearForm();
+  clearDraft();
+  const existing = checkins.find(c => c.weekNum === selectedWeekNum);
+  const dupWarn = document.getElementById('dupWarning');
+  if (existing) {
+    dupWarn.classList.add('visible');
+    document.getElementById('submitBtn').textContent = 'Update Check-in';
+    populateForm(existing);
+  } else {
+    dupWarn.classList.remove('visible');
+    document.getElementById('submitBtn').textContent = 'Submit Check-in';
+  }
+  // Update label
+  document.getElementById('currentWeekLabel').textContent =
+    `Selected: Week ${selectedWeekNum} (starting ${formatDateShort(getWeekStartDate(selectedWeekNum))})`;
+  showRefValues();
+}
+
+// =====================================================================
+// Submit Check-in
+// =====================================================================
+async function submitCheckin() {
+  const data = gatherFormData();
+  const weekNum = selectedWeekNum || getWeekNum();
+  const weekStart = getWeekStartDate(weekNum);
+
+  data.weekNum = weekNum;
+  data.timestamp = new Date().toISOString();
+  data.weekStartDate = formatDateISO(weekStart);
+
+  // Persist garment name to settings
+  if (data.garmentName && data.garmentName !== settings.garmentName) {
+    settings.garmentName = data.garmentName;
+    document.getElementById('s-garment-name').value = data.garmentName;
+    await saveSettings();
+  }
+
+  await dbPut('checkins', data);
+  await clearDraft();
+
+  // Reload checkins
+  checkins = await dbGetAll('checkins');
+  checkins.sort((a, b) => b.weekNum - a.weekNum);
+
+  showToast('Check-in saved for Week ' + weekNum);
+  clearForm();
+  loadCheckinPage();
+}
+
+// =====================================================================
+// Check-in Page Init
+// =====================================================================
+async function loadCheckinPage() {
+  populateWeekSelector();
+  const weekNum = selectedWeekNum || getWeekNum();
+  document.getElementById('currentWeekLabel').textContent = `Selected: Week ${weekNum} (starting ${formatDateShort(getWeekStartDate(weekNum))})`;
+
+  // Check for existing check-in this week
+  const existing = checkins.find(c => c.weekNum === weekNum);
+  const dupWarn = document.getElementById('dupWarning');
+  if (existing) {
+    dupWarn.classList.add('visible');
+    document.getElementById('submitBtn').textContent = 'Update Check-in';
+    // If no draft, populate from existing
+    const draft = await dbGet('draft', 'current');
+    if (!draft || !draft.value || Object.keys(draft.value).length === 0) {
+      populateForm(existing);
+    }
+  } else {
+    dupWarn.classList.remove('visible');
+    document.getElementById('submitBtn').textContent = 'Submit Check-in';
+  }
+
+  showRefValues();
+
+  // Garment name from settings
+  if (settings.garmentName && !document.getElementById('f-garment-name').value) {
+    document.getElementById('f-garment-name').value = settings.garmentName;
+  }
+}
+
+// =====================================================================
+// History Page
+// =====================================================================
+function renderHistory() {
+  const container = document.getElementById('historyContent');
+  if (checkins.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#128203;</div><p>No check-ins yet.</p><p class="text-sm text-muted">Complete your first check-in to see it here.</p></div>';
+    return;
+  }
+
+  let html = '<ul class="history-list">';
+  checkins.forEach(c => {
+    const wUnit = c.unit === 'imperial' ? 'lb' : 'kg';
+    let summary = [];
+    if (c.weight !== undefined) summary.push(`${c.weight} ${wUnit}`);
+    if (c.garmentFit !== undefined) summary.push(FIT_LABELS[c.garmentFit]);
+    html += `<li class="history-item" onclick="showDetail(${c.weekNum})">
+      <div class="history-week">Week ${c.weekNum}</div>
+      <div class="history-date">${formatDateShort(c.weekStartDate || c.timestamp)}</div>
+      ${summary.length ? `<div class="history-summary">${summary.join(' &middot; ')}</div>` : ''}
+    </li>`;
+  });
+  html += '</ul>';
+  container.innerHTML = html;
+}
+
+// =====================================================================
+// History Detail
+// =====================================================================
+function showDetail(weekNum) {
+  const c = checkins.find(x => x.weekNum === weekNum);
+  if (!c) return;
+
+  navigateTo('history-detail', `Week ${weekNum}`);
+
+  const wUnit = c.unit === 'imperial' ? 'lb' : 'kg';
+  const lUnit = c.unit === 'imperial' ? 'in' : 'cm';
+
+  let html = `<div style="margin-bottom:8px;color:var(--text-secondary);font-size:13px;">${formatDateShort(c.weekStartDate || c.timestamp)}</div>`;
+
+  // Measurements
+  const measFields = [
+    ['weight','Weight',wUnit],['waist','Waist',lUnit],['hips','Hips',lUnit],
+    ['chest','Chest',lUnit],['thigh','Thigh',lUnit],['bicep','Bicep',lUnit],['calf','Calf',lUnit]
+  ];
+  const measRows = measFields.filter(([k]) => c[k] !== undefined);
+  if (measRows.length) {
+    html += '<div class="detail-section"><div class="detail-section-title">Measurements</div>';
+    measRows.forEach(([k,label,unit]) => {
+      html += `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-value">${c[k]} ${unit}</span></div>`;
+    });
+    html += '</div>';
+  }
+
+  // Wearable
+  const wearLabels = { hr: ['Avg HR during sleep', 'bpm'], hrv: ['Avg HRV', 'ms'], sleep: ['Avg hours of sleep', 'hrs'] };
+  const wearRows = WEARABLE_FIELDS.filter(f => c[f] !== undefined);
+  if (wearRows.length) {
+    html += '<div class="detail-section"><div class="detail-section-title">Wearable Data</div>';
+    wearRows.forEach(f => {
+      const [label, unit] = wearLabels[f];
+      html += `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-value">${c[f]} ${unit}</span></div>`;
+      if (c[f + 'Note']) {
+        html += `<div style="font-size:12px;color:var(--text-secondary);padding-left:8px;margin-bottom:4px;">Note: ${escapeHtml(c[f + 'Note'])}</div>`;
+      }
+    });
+    html += '</div>';
+  }
+
+  // Subjective
+  const subjLabels = { sleepQuality: 'Sleep quality', soreness: 'Soreness', nutrition: 'Nutrition adherence' };
+  const subjRows = SUBJECTIVE_FIELDS.filter(f => c[f] !== undefined);
+  if (subjRows.length) {
+    html += '<div class="detail-section"><div class="detail-section-title">Subjective</div>';
+    subjRows.forEach(f => {
+      html += `<div class="detail-row"><span class="detail-label">${subjLabels[f]}</span><span class="detail-value">${c[f]}/5</span></div>`;
+    });
+    html += '</div>';
+  }
+
+  // Strength
+  const strLabels = { sumo: 'Sumo Deadlift', squat: 'Back Squat' };
+  const strRows = STRENGTH_EXERCISES.filter(ex => c[ex]);
+  if (strRows.length) {
+    html += '<div class="detail-section"><div class="detail-section-title">Strength</div>';
+    strRows.forEach(ex => {
+      const s = c[ex];
+      html += `<div class="detail-row"><span class="detail-label">${strLabels[ex]}</span><span class="detail-value">${s.load || '-'} ${wUnit} x ${s.sets || '-'}s x ${s.reps || '-'}r</span></div>`;
+    });
+    html += '</div>';
+  }
+
+  // Photos
+  const hasPhotos = PHOTO_POSES.some(p => c['photo_' + p]);
+  if (hasPhotos) {
+    html += '<div class="detail-section"><div class="detail-section-title">Photos</div><div class="detail-photos">';
+    PHOTO_POSES.forEach(p => {
+      if (c['photo_' + p]) {
+        html += `<div class="detail-photo" onclick="openFullscreen(null,'Week ${c.weekNum} - ${p}', ${c.weekNum}, '${p}')">
+          <img src="${c['photo_' + p]}" alt="${p}">
+          <div class="detail-photo-label">${p.charAt(0).toUpperCase() + p.slice(1)}</div>
+        </div>`;
+      }
+    });
+    html += '</div></div>';
+  }
+
+  // Garment
+  if (c.garmentFit !== undefined || c.garmentName) {
+    html += '<div class="detail-section"><div class="detail-section-title">Garment Benchmark</div>';
+    if (c.garmentName) html += `<div class="detail-row"><span class="detail-label">Garment</span><span class="detail-value">${escapeHtml(c.garmentName)}</span></div>`;
+    if (c.garmentFit !== undefined) html += `<div class="detail-row"><span class="detail-label">Fit</span><span class="detail-value">${FIT_LABELS[c.garmentFit]}</span></div>`;
+    if (c.garmentNote) html += `<div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(c.garmentNote)}</div>`;
+    html += '</div>';
+  }
+
+  // Notes
+  if (c.notes) {
+    html += `<div class="detail-section"><div class="detail-section-title">Notes</div><div style="font-size:14px;white-space:pre-wrap;">${escapeHtml(c.notes)}</div></div>`;
+  }
+
+  // Export buttons
+  html += `<div class="detail-section">
+    <div class="share-btns">
+      <button class="btn btn-secondary btn-sm" onclick="exportForCoach(${c.weekNum})">Export for Coach</button>
+      ${hasPhotos ? `<button class="btn btn-secondary btn-sm" onclick="sharePhotos(${c.weekNum})">Share Photos</button>` : ''}
+    </div>
+  </div>`;
+
+  document.getElementById('historyDetailContent').innerHTML = html;
+}
+
+// Fix fullscreen for detail photos - store data properly
+function openFullscreenFromDetail(weekNum, pose) {
+  const c = checkins.find(x => x.weekNum === weekNum);
+  if (!c || !c['photo_' + pose]) return;
+  document.getElementById('fullscreenImg').src = c['photo_' + pose];
+  document.getElementById('fullscreenLabel').textContent = `Week ${weekNum} - ${pose.charAt(0).toUpperCase() + pose.slice(1)}`;
+  document.getElementById('fullscreenOverlay').classList.add('visible');
+}
+
+// =====================================================================
+// Photo Comparison
+// =====================================================================
+function showPhotoComparison(initialPose) {
+  if (initialPose) currentPose = initialPose;
+  navigateTo('photos', 'Photo Comparison');
+  renderPhotoComparison();
+}
+
+function setPose(pose) {
+  currentPose = pose;
+  document.querySelectorAll('.pose-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.pose === pose);
+  });
+  renderPhotoComparison();
+}
+
+function renderPhotoComparison() {
+  const container = document.getElementById('photoComparisonContent');
+  const sorted = [...checkins].sort((a, b) => a.weekNum - b.weekNum);
+  const withPhoto = sorted.filter(c => c['photo_' + currentPose]);
+
+  if (withPhoto.length === 0) {
+    container.innerHTML = '<div class="empty-state"><p>No photos for this pose yet.</p></div>';
+    return;
+  }
+
+  let html = '<div class="photo-scroll">';
+  withPhoto.forEach(c => {
+    html += `<div class="photo-scroll-item">
+      <img src="${c['photo_' + currentPose]}" alt="Week ${c.weekNum}" onclick="openFullscreen(this.src, 'Week ${c.weekNum} - ${currentPose}')">
+      <div class="photo-scroll-label">Week ${c.weekNum}<br>${formatDateShort(c.weekStartDate || c.timestamp)}</div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function openFullscreen(src, label, weekNum, pose) {
+  // If called with weekNum and pose, fetch from checkins
+  if (weekNum && pose) {
+    const c = checkins.find(x => x.weekNum === weekNum);
+    if (c && c['photo_' + pose]) {
+      src = c['photo_' + pose];
+    }
+  }
+  document.getElementById('fullscreenImg').src = src;
+  document.getElementById('fullscreenLabel').textContent = label || '';
+  document.getElementById('fullscreenOverlay').classList.add('visible');
+}
+
+function closeFullscreen() {
+  document.getElementById('fullscreenOverlay').classList.remove('visible');
+}
+
+// =====================================================================
+// Four-Week Review
+// =====================================================================
+function renderReview() {
+  const container = document.getElementById('reviewContent');
+
+  if (checkins.length < 2) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#128202;</div><p>Need at least 2 check-ins for review.</p><p class="text-sm text-muted">Complete more check-ins to see trends.</p></div>';
+    return;
+  }
+
+  const sorted = [...checkins].sort((a, b) => a.weekNum - b.weekNum);
+  // Take last 4 (or fewer)
+  const recent = sorted.slice(-4);
+  const first = recent[0];
+  const last = recent[recent.length - 1];
+
+  let html = '';
+
+  // Period header
+  html += `<div class="section"><div class="section-title">Period</div>
+    <p class="text-sm">Weeks ${first.weekNum}&ndash;${last.weekNum} (${recent.length} of 4 check-ins available)</p></div>`;
+
+  const wUnit = settings.unit === 'imperial' ? 'lb' : 'kg';
+  const lUnit = settings.unit === 'imperial' ? 'in' : 'cm';
+
+  // Helper: direction arrow
+  function arrow(a, b) {
+    if (a == null || b == null) return '';
+    if (b > a) return ' &#8593;';
+    if (b < a) return ' &#8595;';
+    return ' &#8594;';
+  }
+
+  function changeStr(a, b) {
+    if (a == null || b == null) return '';
+    const diff = b - a;
+    const sign = diff > 0 ? '+' : '';
+    return ` (${sign}${Math.round(diff * 10) / 10})`;
+  }
+
+  // Measurements
+  const measLabels = {weight:['Weight',wUnit],waist:['Waist',lUnit],hips:['Hips',lUnit],chest:['Chest',lUnit],thigh:['Thigh',lUnit],bicep:['Bicep',lUnit],calf:['Calf',lUnit]};
+  const measTracked = MEASUREMENT_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
+  if (measTracked.length) {
+    html += '<div class="section"><div class="section-title">Measurements</div>';
+    measTracked.forEach(f => {
+      const [label, unit] = measLabels[f];
+      const fVal = first[f], lVal = last[f];
+      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} ${unit} &rarr; ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
+      // Mini table
+      html += '<table class="review-table"><tr><th>Week</th>';
+      recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
+      html += '</tr><tr><td>' + label + '</td>';
+      recent.forEach(c => { html += `<td>${c[f] !== undefined ? c[f] : '-'}</td>`; });
+      html += '</tr></table>';
+    });
+    html += '</div>';
+  }
+
+  // Wearable
+  const wearLabels2 = {hr:['Avg HR (sleep)','bpm'],hrv:['Avg HRV','ms'],sleep:['Avg Sleep','hrs']};
+  const wearTracked = WEARABLE_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
+  if (wearTracked.length) {
+    html += '<div class="section"><div class="section-title">Wearable Trends</div>';
+    wearTracked.forEach(f => {
+      const [label, unit] = wearLabels2[f];
+      const fVal = first[f], lVal = last[f];
+      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} &rarr; ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
+      html += '<table class="review-table"><tr><th>Week</th>';
+      recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
+      html += '</tr><tr><td>' + label + '</td>';
+      recent.forEach(c => { html += `<td>${c[f] !== undefined ? c[f] : '-'}</td>`; });
+      html += '</tr></table>';
+    });
+    html += '</div>';
+  }
+
+  // Subjective
+  const subjLabels2 = {sleepQuality:'Sleep quality',soreness:'Soreness',nutrition:'Nutrition adherence'};
+  const subjTracked = SUBJECTIVE_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
+  if (subjTracked.length) {
+    html += '<div class="section"><div class="section-title">Subjective Trends</div>';
+    subjTracked.forEach(f => {
+      const fVal = first[f], lVal = last[f];
+      html += `<div class="review-change">${subjLabels2[f]}: ${fVal !== undefined ? fVal : '?'} &rarr; ${lVal !== undefined ? lVal : '?'}${arrow(fVal, lVal)}</div>`;
+      html += '<table class="review-table"><tr><th>Week</th>';
+      recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
+      html += '</tr><tr><td>' + subjLabels2[f] + '</td>';
+      recent.forEach(c => { html += `<td>${c[f] !== undefined ? c[f] : '-'}</td>`; });
+      html += '</tr></table>';
+    });
+    html += '</div>';
+  }
+
+  // Strength
+  const strLabels2 = {sumo:'Sumo Deadlift',squat:'Back Squat'};
+  const strTracked = STRENGTH_EXERCISES.filter(ex => recent.some(c => c[ex]));
+  if (strTracked.length) {
+    html += '<div class="section"><div class="section-title">Strength</div>';
+    strTracked.forEach(ex => {
+      const fS = first[ex], lS = last[ex];
+      const fVol = fS ? (fS.load||0) * (fS.sets||0) * (fS.reps||0) : null;
+      const lVol = lS ? (lS.load||0) * (lS.sets||0) * (lS.reps||0) : null;
+      const fStr = fS ? `${fS.load||'-'} x ${fS.sets||'-'}s x ${fS.reps||'-'}r` : '?';
+      const lStr = lS ? `${lS.load||'-'} x ${lS.sets||'-'}s x ${lS.reps||'-'}r` : '?';
+      html += `<div class="review-change">${strLabels2[ex]}: ${fStr} &rarr; ${lStr}`;
+      if (fVol != null && lVol != null) {
+        html += ` (volume: ${fVol} &rarr; ${lVol}${arrow(fVol, lVol)})`;
+      }
+      html += '</div>';
+      html += '<table class="review-table"><tr><th>Week</th>';
+      recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
+      html += '</tr><tr><td>Load</td>';
+      recent.forEach(c => { html += `<td>${c[ex] && c[ex].load != null ? c[ex].load : '-'}</td>`; });
+      html += '</tr><tr><td>Sets</td>';
+      recent.forEach(c => { html += `<td>${c[ex] && c[ex].sets != null ? c[ex].sets : '-'}</td>`; });
+      html += '</tr><tr><td>Reps</td>';
+      recent.forEach(c => { html += `<td>${c[ex] && c[ex].reps != null ? c[ex].reps : '-'}</td>`; });
+      html += '</tr></table>';
+    });
+    html += '</div>';
+  }
+
+  // Garment Fit
+  const garmentTracked = recent.filter(c => c.garmentFit !== undefined);
+  if (garmentTracked.length) {
+    html += '<div class="section"><div class="section-title">Garment Fit</div>';
+    const fFit = first.garmentFit, lFit = last.garmentFit;
+    const fLabel = fFit !== undefined ? FIT_LABELS[fFit] : '?';
+    const lLabel = lFit !== undefined ? FIT_LABELS[lFit] : '?';
+    html += `<div class="review-change">${fLabel} &rarr; ${lLabel}`;
+    if (fFit !== undefined && lFit !== undefined && fFit !== lFit) {
+      html += ` (${fFit} &rarr; ${lFit}${arrow(fFit, lFit)})`;
+    }
+    html += '</div>';
+    html += '<table class="review-table"><tr><th>Week</th>';
+    recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
+    html += '</tr><tr><td>Fit</td>';
+    recent.forEach(c => { html += `<td>${c.garmentFit !== undefined ? FIT_LABELS[c.garmentFit] : '-'}</td>`; });
+    html += '</tr></table>';
+    html += '</div>';
+  }
+
+  // Missing data
+  const allWeeks = [];
+  for (let w = first.weekNum; w <= last.weekNum; w++) allWeeks.push(w);
+  const checkedWeeks = recent.map(c => c.weekNum);
+  const missing = allWeeks.filter(w => !checkedWeeks.includes(w));
+  if (missing.length) {
+    html += `<div class="section"><div class="section-title">Missing Data</div>
+      <p class="text-sm text-muted">Skipped weeks: ${missing.join(', ')}</p></div>`;
+  }
+
+  // Check for unfilled fields
+  const unfilledFields = [];
+  MEASUREMENT_FIELDS.forEach(f => {
+    if (recent.some(c => c[f] === undefined)) unfilledFields.push(f);
+  });
+  if (unfilledFields.length) {
+    html += `<p class="text-sm text-muted mb-16">Fields with gaps: ${unfilledFields.join(', ')}</p>`;
+  }
+
+  // Photo comparison buttons
+  const hasAnyPhotos = checkins.some(c => PHOTO_POSES.some(p => c['photo_' + p]));
+  if (hasAnyPhotos) {
+    html += '<div class="section"><div class="section-title">Photo Comparison</div>';
+    PHOTO_POSES.forEach(p => {
+      const count = checkins.filter(c => c['photo_' + p]).length;
+      if (count > 0) {
+        html += `<button class="btn btn-secondary mb-8" onclick="showPhotoComparison('${p}')">${p.charAt(0).toUpperCase() + p.slice(1)} (${count} photos)</button>`;
+      }
+    });
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// =====================================================================
+// Export for Coach
+// =====================================================================
+function exportForCoach(weekNum) {
+  const c = checkins.find(x => x.weekNum === weekNum);
+  if (!c) return;
+
+  const wUnit = c.unit === 'imperial' ? 'lb' : 'kg';
+  const lUnit = c.unit === 'imperial' ? 'in' : 'cm';
+
+  let text = `Form Check-in - Week ${c.weekNum}\n`;
+  text += `Date: ${formatDateShort(c.weekStartDate || c.timestamp)}\n`;
+  text += `${'='.repeat(30)}\n\n`;
+
+  // Measurements
+  const measLabels = {weight:['Weight',wUnit],waist:['Waist',lUnit],hips:['Hips',lUnit],chest:['Chest',lUnit],thigh:['Thigh',lUnit],bicep:['Bicep',lUnit],calf:['Calf',lUnit]};
+  const measEntries = MEASUREMENT_FIELDS.filter(f => c[f] !== undefined);
+  if (measEntries.length) {
+    text += 'MEASUREMENTS\n';
+    measEntries.forEach(f => {
+      const [label, unit] = measLabels[f];
+      text += `  ${label}: ${c[f]} ${unit}\n`;
+    });
+    text += '\n';
+  }
+
+  // Wearable
+  const wearLabels = {hr:['Avg HR during sleep','bpm'],hrv:['Avg HRV','ms'],sleep:['Avg hours of sleep','hrs']};
+  const wearEntries = WEARABLE_FIELDS.filter(f => c[f] !== undefined);
+  if (wearEntries.length) {
+    text += 'WEARABLE DATA\n';
+    wearEntries.forEach(f => {
+      const [label, unit] = wearLabels[f];
+      text += `  ${label}: ${c[f]} ${unit}\n`;
+      if (c[f + 'Note']) text += `    Note: ${c[f + 'Note']}\n`;
+    });
+    text += '\n';
+  }
+
+  // Subjective
+  const subjLabels = {sleepQuality:'Sleep quality',soreness:'Soreness between training days',nutrition:'Nutrition adherence'};
+  const subjEntries = SUBJECTIVE_FIELDS.filter(f => c[f] !== undefined);
+  if (subjEntries.length) {
+    text += 'SUBJECTIVE\n';
+    subjEntries.forEach(f => {
+      text += `  ${subjLabels[f]}: ${c[f]}/5\n`;
+    });
+    text += '\n';
+  }
+
+  // Notes
+  if (c.notes) {
+    text += `NOTES\n  ${c.notes}\n\n`;
+  }
+
+  if (navigator.share) {
+    navigator.share({
+      title: `Form - Week ${c.weekNum}`,
+      text: text
+    }).catch(() => {});
+  } else {
+    // Fallback: copy to clipboard
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Copied to clipboard');
+    }).catch(() => {
+      // Final fallback: show in alert
+      prompt('Copy this text:', text);
+    });
+  }
+}
+
+async function sharePhotos(weekNum) {
+  const c = checkins.find(x => x.weekNum === weekNum);
+  if (!c) return;
+
+  const files = [];
+  for (const pose of PHOTO_POSES) {
+    const dataUrl = c['photo_' + pose];
+    if (!dataUrl) continue;
+    try {
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      const file = new File([blob], `form-week${weekNum}-${pose}.jpg`, { type: 'image/jpeg' });
+      files.push(file);
+    } catch (e) {
+      console.error('Error creating file for sharing:', e);
+    }
+  }
+
+  if (files.length === 0) {
+    showToast('No photos to share');
+    return;
+  }
+
+  if (navigator.canShare && navigator.canShare({ files })) {
+    navigator.share({
+      files: files,
+      title: `Form Photos - Week ${weekNum}`
+    }).catch(() => {});
+  } else {
+    showToast('Photo sharing not supported on this device');
+  }
+}
+
+// =====================================================================
+// Backup & Restore
+// =====================================================================
+async function exportBackup() {
+  const allCheckins = await dbGetAll('checkins');
+  const settingsData = await dbGet('settings', 'main');
+
+  const backup = {
+    version: 1,
+    exportDate: new Date().toISOString(),
+    settings: settingsData ? settingsData.value : settings,
+    checkins: allCheckins
+  };
+
+  const json = JSON.stringify(backup);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  const date = new Date();
+  a.download = `form-backup-${formatDateISO(date)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast('Backup downloaded');
+}
+
+async function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const text = await file.text();
+  let backup;
+  try {
+    backup = JSON.parse(text);
+  } catch (e) {
+    showToast('Invalid backup file');
+    return;
+  }
+
+  // Validate structure
+  if (!backup.version || !backup.checkins || !Array.isArray(backup.checkins)) {
+    showToast('Invalid backup format');
+    return;
+  }
+
+  if (!confirm('This will replace all current data with the backup. Continue?')) {
+    event.target.value = '';
+    return;
+  }
+
+  try {
+    // Clear existing
+    await dbClear('checkins');
+
+    // Import check-ins
+    for (const c of backup.checkins) {
+      await dbPut('checkins', c);
+    }
+
+    // Import settings
+    if (backup.settings) {
+      settings = { ...settings, ...backup.settings };
+      await dbPut('settings', { key: 'main', value: settings });
+    }
+
+    // Reload
+    checkins = await dbGetAll('checkins');
+    checkins.sort((a, b) => b.weekNum - a.weekNum);
+    applySettings();
+    loadCheckinPage();
+    showToast('Backup restored successfully');
+  } catch (e) {
+    showToast('Error restoring backup');
+    console.error(e);
+  }
+
+  event.target.value = '';
+}
+
+async function clearAllData() {
+  if (!confirm('Delete ALL data including check-ins and photos? This cannot be undone.')) return;
+  if (!confirm('Are you absolutely sure?')) return;
+
+  await dbClear('checkins');
+  await dbClear('draft');
+  await dbClear('settings');
+
+  settings = { unit: 'metric', garmentName: '', weekStart: '' };
+  checkins = [];
+  currentDraft = {};
+  clearForm();
+  await loadSettings();
+  loadCheckinPage();
+  showToast('All data cleared');
+}
+
+// =====================================================================
+// Navigation
+// =====================================================================
+function switchTab(tab) {
+  navStack = [];
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+
+  const subtitles = { checkin: 'Check-in', history: 'History', review: 'Review', settings: 'Settings' };
+  document.getElementById('headerSubtitle').textContent = subtitles[tab] || '';
+  document.getElementById('headerBack').classList.remove('visible');
+
+  if (tab === 'history') renderHistory();
+  if (tab === 'review') renderReview();
+  if (tab === 'checkin') loadCheckinPage();
+}
+
+function navigateTo(pageId, title) {
+  navStack.push({
+    pageId: document.querySelector('.page.active')?.id,
+    subtitle: document.getElementById('headerSubtitle').textContent
+  });
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.getElementById('headerSubtitle').textContent = title || '';
+  document.getElementById('headerBack').classList.add('visible');
+}
+
+function goBack() {
+  if (navStack.length === 0) return;
+  const prev = navStack.pop();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(prev.pageId).classList.add('active');
+  document.getElementById('headerSubtitle').textContent = prev.subtitle;
+  document.getElementById('headerBack').classList.toggle('visible', navStack.length > 0);
+}
+
+// =====================================================================
+// Toast
+// =====================================================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('visible');
+  setTimeout(() => toast.classList.remove('visible'), 2500);
+}
+
+// =====================================================================
+// Utilities
+// =====================================================================
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// =====================================================================
+// Auto-save listeners
+// =====================================================================
+function setupAutoSave() {
+  const inputs = document.querySelectorAll('#page-checkin input, #page-checkin textarea');
+  inputs.forEach(input => {
+    input.addEventListener('input', scheduleDraftSave);
+  });
+}
+
+// =====================================================================
+// Init
+// =====================================================================
+async function init() {
+  try {
+    await openDB();
+    await loadSettings();
+
+    checkins = await dbGetAll('checkins');
+    checkins.sort((a, b) => b.weekNum - a.weekNum);
+
+    await loadDraft();
+    loadCheckinPage();
+    setupAutoSave();
+  } catch (e) {
+    console.error('Init error:', e);
+    showToast('Error initializing app');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
