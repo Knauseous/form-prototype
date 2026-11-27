@@ -8,19 +8,21 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --accent: #2563EB;
-  --accent-light: #DBEAFE;
-  --bg: #FFFFFF;
-  --text: #111827;
-  --text-secondary: #6B7280;
-  --text-placeholder: #9CA3AF;
-  --border: #E5E7EB;
-  --border-light: #F3F4F6;
-  --danger: #DC2626;
-  --success: #059669;
-  --radius: 8px;
+  --bone: #F4F2EB;
+  --mist: #D6E1CE;
+  --sage: #819674;
+  --forest: #293D2C;
+  --ink: #222522;
+  --bg: var(--bone);
+  --text: var(--ink);
+  --text-secondary: #5C6358;
+  --border: #C8C5BC;
+  --border-light: #E8E5DD;
+  --danger: #9B2C2C;
+  --success: #2D6A4F;
+  --radius: 6px;
   --header-h: 48px;
-  --tab-h: 60px;
+  --tab-h: 56px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -45,8 +47,7 @@ body {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--header-h);
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--forest);
   display: flex;
   align-items: center;
   padding: 0 16px;
@@ -54,21 +55,23 @@ body {
 }
 
 .header-title {
-  font-size: 17px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 18px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--bone);
+  letter-spacing: 0.3px;
 }
 
 .header-subtitle {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-left: 8px;
+  font-size: 13px;
+  color: var(--mist);
+  margin-left: 10px;
 }
 
 .header-back {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--bone);
   font-size: 16px;
   padding: 4px 8px 4px 0;
   cursor: pointer;
@@ -83,7 +86,7 @@ body {
   bottom: 0; left: 0; right: 0;
   height: calc(var(--tab-h) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: var(--bg);
+  background: #fff;
   border-top: 1px solid var(--border);
   display: flex;
   z-index: 100;
@@ -105,11 +108,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.tab-btn.active { color: var(--accent); }
+.tab-btn.active { color: var(--forest); font-weight: 600; }
 
 .tab-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -133,17 +136,19 @@ body {
 }
 
 .section-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  padding-bottom: 8px;
-  margin-bottom: 12px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--forest);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
+  letter-spacing: 0.2px;
 }
 
 /* Form fields */
 .field {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .field-label {
@@ -156,22 +161,136 @@ body {
 
 .field-ref {
   font-size: 12px;
-  color: var(--text-placeholder);
+  color: var(--text-secondary);
   margin-bottom: 4px;
   font-weight: 400;
 }
 
-.field-row {
+/* Compact measurement row */
+.meas-row {
   display: flex;
-  gap: 8px;
   align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+  gap: 8px;
 }
 
-.field-row input[type="number"],
-.field-row input[type="text"] {
+.meas-row:last-child { border-bottom: none; }
+
+.meas-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.meas-ref {
+  font-size: 12px;
+  color: var(--text-secondary);
   flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.meas-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.meas-input-wrap input {
+  width: 72px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: right;
+}
+
+.meas-input-wrap input:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px var(--mist);
+}
+
+.meas-unit {
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-width: 20px;
+}
+
+/* Wearable compact row */
+.wear-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+  gap: 8px;
+}
+
+.wear-row:last-child { border-bottom: none; }
+
+.wear-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.wear-ref {
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wear-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.wear-input-wrap input {
+  width: 64px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: right;
+}
+
+.wear-input-wrap input:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px var(--mist);
+}
+
+.wear-unit {
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-width: 24px;
+}
+
+/* General inputs */
 input[type="number"],
 input[type="text"],
 textarea,
@@ -184,34 +303,20 @@ select {
   font-size: 16px;
   font-family: inherit;
   color: var(--text);
-  background: var(--bg);
+  background: #fff;
   -webkit-appearance: none;
   appearance: none;
 }
 
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-light);
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px var(--mist);
 }
 
 textarea {
   resize: vertical;
   min-height: 60px;
-}
-
-.note-input {
-  margin-top: 4px;
-  font-size: 14px;
-  padding: 6px 10px;
-}
-
-/* Unit label */
-.unit-label {
-  font-size: 14px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  min-width: 28px;
 }
 
 /* Subjective scale */
@@ -227,7 +332,7 @@ textarea {
   font-size: 11px;
   color: var(--text-secondary);
   flex-shrink: 0;
-  width: 50px;
+  width: 44px;
 }
 
 .scale-anchor.right { text-align: right; }
@@ -240,26 +345,26 @@ textarea {
 }
 
 .scale-circle {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--forest);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--forest);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s, color 0.15s;
-  background: var(--bg);
+  background: #fff;
   flex-shrink: 0;
 }
 
 .scale-circle.selected {
-  background: var(--accent);
-  color: #fff;
+  background: var(--forest);
+  color: var(--bone);
 }
 
 /* Photo slots */
@@ -271,7 +376,7 @@ textarea {
 .photo-slot {
   flex: 1;
   aspect-ratio: 3/4;
-  border: 2px dashed var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   display: flex;
   flex-direction: column;
@@ -280,16 +385,19 @@ textarea {
   cursor: pointer;
   overflow: hidden;
   position: relative;
-  background: var(--border-light);
+  background: var(--mist);
   -webkit-tap-highlight-color: transparent;
 }
 
-.photo-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  top: 0; left: 0;
+.photo-slot-icon {
+  width: 24px;
+  height: 24px;
+  stroke: var(--sage);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  z-index: 1;
 }
 
 .photo-slot-label {
@@ -299,11 +407,16 @@ textarea {
   z-index: 1;
 }
 
-.photo-slot-icon {
-  font-size: 24px;
-  color: var(--text-secondary);
-  z-index: 1;
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0; left: 0;
+  display: none;
 }
+
+.photo-slot.has-photo img { display: block; }
 
 .photo-slot.has-photo .photo-slot-label,
 .photo-slot.has-photo .photo-slot-icon {
@@ -348,11 +461,12 @@ textarea {
   border-radius: var(--radius);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  background: #fff;
 }
 
 .fit-option.selected {
-  border-color: var(--accent);
-  background: var(--accent-light);
+  border-color: var(--sage);
+  background: var(--mist);
 }
 
 .fit-radio {
@@ -367,7 +481,7 @@ textarea {
 }
 
 .fit-option.selected .fit-radio {
-  border-color: var(--accent);
+  border-color: var(--forest);
 }
 
 .fit-option.selected .fit-radio::after {
@@ -375,7 +489,7 @@ textarea {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--forest);
 }
 
 .fit-label {
@@ -390,7 +504,7 @@ textarea {
   gap: 6px;
   padding: 12px 20px;
   border-radius: var(--radius);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   border: none;
   cursor: pointer;
@@ -403,13 +517,13 @@ textarea {
 .btn:active { opacity: 0.8; }
 
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--forest);
+  color: var(--bone);
 }
 
 .btn-secondary {
-  background: var(--border-light);
-  color: var(--text);
+  background: var(--mist);
+  color: var(--forest);
 }
 
 .btn-danger {
@@ -432,16 +546,18 @@ textarea {
 
 .history-item {
   padding: 14px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-light);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.history-item:active { background: var(--border-light); }
+.history-item:active { background: var(--mist); }
 
 .history-week {
-  font-weight: 600;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: 400;
   font-size: 15px;
+  color: var(--forest);
 }
 
 .history-date {
@@ -461,11 +577,12 @@ textarea {
 }
 
 .detail-section-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 13px;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-secondary);
+  letter-spacing: 0.8px;
+  color: var(--forest);
   margin-bottom: 8px;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--border);
@@ -525,14 +642,14 @@ textarea {
   border-radius: var(--radius);
   font-size: 14px;
   cursor: pointer;
-  background: var(--bg);
+  background: #fff;
   -webkit-tap-highlight-color: transparent;
 }
 
 .pose-tab.active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
+  background: var(--forest);
+  color: var(--bone);
+  border-color: var(--forest);
 }
 
 .photo-scroll {
@@ -622,7 +739,7 @@ textarea {
 .review-table td {
   padding: 6px 8px;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .review-table th {
@@ -655,29 +772,30 @@ textarea {
 .toggle-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .toggle-btn {
   padding: 8px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: #fff;
   font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  color: var(--text);
 }
 
 .toggle-btn.active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
+  background: var(--forest);
+  color: var(--bone);
+  border-color: var(--forest);
 }
 
 /* Warning banner */
 .warning-banner {
   background: #FEF3C7;
-  border: 1px solid #F59E0B;
+  border: 1px solid #D97706;
   border-radius: var(--radius);
   padding: 10px 12px;
   font-size: 13px;
@@ -685,14 +803,14 @@ textarea {
   margin-bottom: 16px;
 }
 
-/* Confirmation toast */
+/* Toast */
 .toast {
   position: fixed;
   bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
   left: 50%;
   transform: translateX(-50%);
-  background: var(--success);
-  color: #fff;
+  background: var(--forest);
+  color: var(--bone);
   padding: 10px 20px;
   border-radius: 20px;
   font-size: 14px;
@@ -712,9 +830,12 @@ textarea {
   color: var(--text-secondary);
 }
 
-.empty-state-icon {
-  font-size: 40px;
-  margin-bottom: 12px;
+.empty-state-heading {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 8px;
 }
 
 /* Strength row */
@@ -730,6 +851,10 @@ textarea {
   color: var(--text-secondary);
 }
 
+.strength-row input {
+  background: #fff;
+}
+
 /* Misc */
 .mb-8 { margin-bottom: 8px; }
 .mb-16 { margin-bottom: 16px; }
@@ -739,23 +864,21 @@ textarea {
 .text-sm { font-size: 14px; }
 .text-muted { color: var(--text-secondary); }
 
-.inline-flex { display: inline-flex; gap: 8px; align-items: center; }
-
 .draft-indicator {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--mist);
   font-weight: 500;
   margin-left: auto;
 }
 
 /* Duplicate warning */
 .dup-warning {
-  background: #FEF3C7;
-  border: 1px solid #F59E0B;
+  background: var(--mist);
+  border: 1px solid var(--sage);
   border-radius: var(--radius);
   padding: 10px 12px;
   font-size: 13px;
-  color: #92400E;
+  color: var(--forest);
   margin-bottom: 16px;
   display: none;
 }
@@ -815,79 +938,106 @@ textarea {
 <!-- ==================== CHECK-IN PAGE ==================== -->
 <div class="page active" id="page-checkin">
 
-  <!-- Week selector for backfilling -->
+  <!-- Week selector -->
   <div class="section">
     <div class="section-title">Check-in week</div>
-    <div class="field">
-      <label class="field-label">Which week is this check-in for?</label>
-      <select id="weekSelector" onchange="onWeekSelectorChange()"></select>
-    </div>
+    <select id="weekSelector" onchange="onWeekSelectorChange()"></select>
   </div>
 
   <div class="dup-warning" id="dupWarning">
-    You already submitted a check-in for this week. Submitting again will update it.
+    A check-in already exists for this week. Submitting will update it.
   </div>
 
   <!-- Measurements -->
   <div class="section">
     <div class="section-title">Measurements</div>
-    <div class="field">
-      <label class="field-label">Weight <span class="unit-label" id="weightUnitLabel">(kg)</span></label>
-      <div class="field-ref" id="ref-weight"></div>
-      <input type="number" id="f-weight" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Weight</span>
+      <span class="meas-ref" id="ref-weight"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-weight" step="0.1" inputmode="decimal">
+        <span class="meas-unit" id="weightUnit">lb</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Waist <span class="unit-label" id="waistUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-waist"></div>
-      <input type="number" id="f-waist" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Waist</span>
+      <span class="meas-ref" id="ref-waist"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-waist" step="0.1" inputmode="decimal">
+        <span class="meas-unit waistUnit">in</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Hips <span class="unit-label" id="hipsUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-hips"></div>
-      <input type="number" id="f-hips" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Hips</span>
+      <span class="meas-ref" id="ref-hips"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-hips" step="0.1" inputmode="decimal">
+        <span class="meas-unit hipsUnit">in</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Chest <span class="unit-label" id="chestUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-chest"></div>
-      <input type="number" id="f-chest" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Chest</span>
+      <span class="meas-ref" id="ref-chest"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-chest" step="0.1" inputmode="decimal">
+        <span class="meas-unit chestUnit">in</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Thigh <span class="unit-label" id="thighUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-thigh"></div>
-      <input type="number" id="f-thigh" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Thigh</span>
+      <span class="meas-ref" id="ref-thigh"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-thigh" step="0.1" inputmode="decimal">
+        <span class="meas-unit thighUnit">in</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Bicep <span class="unit-label" id="bicepUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-bicep"></div>
-      <input type="number" id="f-bicep" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Bicep</span>
+      <span class="meas-ref" id="ref-bicep"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-bicep" step="0.1" inputmode="decimal">
+        <span class="meas-unit bicepUnit">in</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Calf <span class="unit-label" id="calfUnitLabel">(cm)</span></label>
-      <div class="field-ref" id="ref-calf"></div>
-      <input type="number" id="f-calf" step="0.1" inputmode="decimal" placeholder="Optional">
+    <div class="meas-row">
+      <span class="meas-label">Calf</span>
+      <span class="meas-ref" id="ref-calf"></span>
+      <div class="meas-input-wrap">
+        <input type="number" id="f-calf" step="0.1" inputmode="decimal">
+        <span class="meas-unit calfUnit">in</span>
+      </div>
     </div>
   </div>
 
   <!-- Wearable Data -->
   <div class="section">
-    <div class="section-title">Wearable Data</div>
-    <div class="field">
-      <label class="field-label">Avg HR during sleep (Oura) <span class="unit-label">(bpm)</span></label>
-      <div class="field-ref" id="ref-hr"></div>
-      <input type="number" id="f-hr" step="1" inputmode="numeric" placeholder="Optional">
-      <input type="text" class="note-input" id="f-hr-note" placeholder="Note (optional)">
+    <div class="section-title">Wearable data (Oura)</div>
+    <div class="wear-row">
+      <span class="wear-label">HR (sleep avg)</span>
+      <span class="wear-ref" id="ref-hr"></span>
+      <div class="wear-input-wrap">
+        <input type="number" id="f-hr" step="1" inputmode="numeric">
+        <span class="wear-unit">bpm</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Avg HRV (Oura) <span class="unit-label">(ms)</span></label>
-      <div class="field-ref" id="ref-hrv"></div>
-      <input type="number" id="f-hrv" step="1" inputmode="numeric" placeholder="Optional">
-      <input type="text" class="note-input" id="f-hrv-note" placeholder="Note (optional)">
+    <div class="wear-row">
+      <span class="wear-label">HRV</span>
+      <span class="wear-ref" id="ref-hrv"></span>
+      <div class="wear-input-wrap">
+        <input type="number" id="f-hrv" step="1" inputmode="numeric">
+        <span class="wear-unit">ms</span>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label">Avg hours of sleep</label>
-      <div class="field-ref" id="ref-sleep"></div>
-      <input type="number" id="f-sleep" step="0.1" inputmode="decimal" placeholder="Optional">
-      <input type="text" class="note-input" id="f-sleep-note" placeholder="Note (optional)">
+    <div class="wear-row">
+      <span class="wear-label">Sleep</span>
+      <span class="wear-ref" id="ref-sleep"></span>
+      <div class="wear-input-wrap">
+        <input type="number" id="f-sleep" step="0.1" inputmode="decimal">
+        <span class="wear-unit">hrs</span>
+      </div>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <textarea id="f-wearable-note" rows="2" placeholder="Wearable notes"></textarea>
     </div>
   </div>
 
@@ -898,7 +1048,7 @@ textarea {
       <label class="field-label">Sleep quality</label>
       <div class="field-ref" id="ref-sleepQuality"></div>
       <div class="scale-row">
-        <span class="scale-anchor">Low (1)</span>
+        <span class="scale-anchor">Low</span>
         <div class="scale-circles" id="scale-sleepQuality">
           <div class="scale-circle" data-val="1" onclick="setScale('sleepQuality',1)">1</div>
           <div class="scale-circle" data-val="2" onclick="setScale('sleepQuality',2)">2</div>
@@ -906,14 +1056,14 @@ textarea {
           <div class="scale-circle" data-val="4" onclick="setScale('sleepQuality',4)">4</div>
           <div class="scale-circle" data-val="5" onclick="setScale('sleepQuality',5)">5</div>
         </div>
-        <span class="scale-anchor right">High (5)</span>
+        <span class="scale-anchor right">High</span>
       </div>
     </div>
     <div class="field">
       <label class="field-label">Soreness between training days</label>
       <div class="field-ref" id="ref-soreness"></div>
       <div class="scale-row">
-        <span class="scale-anchor">Low (1)</span>
+        <span class="scale-anchor">Low</span>
         <div class="scale-circles" id="scale-soreness">
           <div class="scale-circle" data-val="1" onclick="setScale('soreness',1)">1</div>
           <div class="scale-circle" data-val="2" onclick="setScale('soreness',2)">2</div>
@@ -921,14 +1071,14 @@ textarea {
           <div class="scale-circle" data-val="4" onclick="setScale('soreness',4)">4</div>
           <div class="scale-circle" data-val="5" onclick="setScale('soreness',5)">5</div>
         </div>
-        <span class="scale-anchor right">High (5)</span>
+        <span class="scale-anchor right">High</span>
       </div>
     </div>
     <div class="field">
       <label class="field-label">Nutrition adherence</label>
       <div class="field-ref" id="ref-nutrition"></div>
       <div class="scale-row">
-        <span class="scale-anchor">Low (1)</span>
+        <span class="scale-anchor">Low</span>
         <div class="scale-circles" id="scale-nutrition">
           <div class="scale-circle" data-val="1" onclick="setScale('nutrition',1)">1</div>
           <div class="scale-circle" data-val="2" onclick="setScale('nutrition',2)">2</div>
@@ -936,7 +1086,7 @@ textarea {
           <div class="scale-circle" data-val="4" onclick="setScale('nutrition',4)">4</div>
           <div class="scale-circle" data-val="5" onclick="setScale('nutrition',5)">5</div>
         </div>
-        <span class="scale-anchor right">High (5)</span>
+        <span class="scale-anchor right">High</span>
       </div>
     </div>
   </div>
@@ -949,16 +1099,16 @@ textarea {
       <div class="field-ref" id="ref-sumo"></div>
       <div class="strength-row">
         <div>
-          <div class="field-label">Load <span class="unit-label strength-unit">(kg)</span></div>
-          <input type="number" id="f-sumo-load" step="0.5" inputmode="decimal" placeholder="-">
+          <div class="field-label">Load <span class="strength-unit">lb</span></div>
+          <input type="number" id="f-sumo-load" step="0.5" inputmode="decimal">
         </div>
         <div>
           <div class="field-label">Sets</div>
-          <input type="number" id="f-sumo-sets" step="1" inputmode="numeric" placeholder="-">
+          <input type="number" id="f-sumo-sets" step="1" inputmode="numeric">
         </div>
         <div>
           <div class="field-label">Reps</div>
-          <input type="number" id="f-sumo-reps" step="1" inputmode="numeric" placeholder="-">
+          <input type="number" id="f-sumo-reps" step="1" inputmode="numeric">
         </div>
       </div>
     </div>
@@ -967,16 +1117,16 @@ textarea {
       <div class="field-ref" id="ref-squat"></div>
       <div class="strength-row">
         <div>
-          <div class="field-label">Load <span class="unit-label strength-unit">(kg)</span></div>
-          <input type="number" id="f-squat-load" step="0.5" inputmode="decimal" placeholder="-">
+          <div class="field-label">Load <span class="strength-unit">lb</span></div>
+          <input type="number" id="f-squat-load" step="0.5" inputmode="decimal">
         </div>
         <div>
           <div class="field-label">Sets</div>
-          <input type="number" id="f-squat-sets" step="1" inputmode="numeric" placeholder="-">
+          <input type="number" id="f-squat-sets" step="1" inputmode="numeric">
         </div>
         <div>
           <div class="field-label">Reps</div>
-          <input type="number" id="f-squat-reps" step="1" inputmode="numeric" placeholder="-">
+          <input type="number" id="f-squat-reps" step="1" inputmode="numeric">
         </div>
       </div>
     </div>
@@ -987,19 +1137,19 @@ textarea {
     <div class="section-title">Photos</div>
     <div class="photo-slots">
       <div class="photo-slot" id="photo-front" onclick="capturePhoto('front')">
-        <span class="photo-slot-icon">+</span>
+        <svg class="photo-slot-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span class="photo-slot-label">Front</span>
         <img id="photo-front-img" src="" alt="">
         <button class="photo-remove" onclick="event.stopPropagation();removePhoto('front')">&times;</button>
       </div>
       <div class="photo-slot" id="photo-side" onclick="capturePhoto('side')">
-        <span class="photo-slot-icon">+</span>
+        <svg class="photo-slot-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span class="photo-slot-label">Side</span>
         <img id="photo-side-img" src="" alt="">
         <button class="photo-remove" onclick="event.stopPropagation();removePhoto('side')">&times;</button>
       </div>
       <div class="photo-slot" id="photo-back" onclick="capturePhoto('back')">
-        <span class="photo-slot-icon">+</span>
+        <svg class="photo-slot-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span class="photo-slot-label">Back</span>
         <img id="photo-back-img" src="" alt="">
         <button class="photo-remove" onclick="event.stopPropagation();removePhoto('back')">&times;</button>
@@ -1008,36 +1158,31 @@ textarea {
     <input type="file" id="photoInput" accept="image/*" style="display:none">
   </div>
 
-  <!-- Garment Benchmark -->
+  <!-- Jeans benchmark -->
   <div class="section">
-    <div class="section-title">Garment Benchmark</div>
-    <div class="field">
-      <label class="field-label">Garment</label>
-      <input type="text" id="f-garment-name" placeholder="e.g. Levi's 501 32">
-    </div>
+    <div class="section-title">Size-27 jeans</div>
     <div class="field">
       <label class="field-label">Fit</label>
       <div class="field-ref" id="ref-garmentFit"></div>
       <div class="fit-options" id="fitOptions">
-        <div class="fit-option" data-val="1" onclick="setFit(1)"><div class="fit-radio"></div><span class="fit-label">1. Cannot pull on</span></div>
-        <div class="fit-option" data-val="2" onclick="setFit(2)"><div class="fit-radio"></div><span class="fit-label">2. Cannot fasten</span></div>
-        <div class="fit-option" data-val="3" onclick="setFit(3)"><div class="fit-radio"></div><span class="fit-label">3. Partially fastens</span></div>
-        <div class="fit-option" data-val="4" onclick="setFit(4)"><div class="fit-radio"></div><span class="fit-label">4. Fully fastens but uncomfortable</span></div>
-        <div class="fit-option" data-val="5" onclick="setFit(5)"><div class="fit-radio"></div><span class="fit-label">5. Comfortable</span></div>
-        <div class="fit-option" data-val="6" onclick="setFit(6)"><div class="fit-radio"></div><span class="fit-label">6. Loose</span></div>
+        <div class="fit-option" data-val="1" onclick="setFit(1)"><div class="fit-radio"></div><span class="fit-label">Cannot pull on</span></div>
+        <div class="fit-option" data-val="2" onclick="setFit(2)"><div class="fit-radio"></div><span class="fit-label">Cannot fasten</span></div>
+        <div class="fit-option" data-val="3" onclick="setFit(3)"><div class="fit-radio"></div><span class="fit-label">Partially fastens</span></div>
+        <div class="fit-option" data-val="4" onclick="setFit(4)"><div class="fit-radio"></div><span class="fit-label">Fully fastens, uncomfortable</span></div>
+        <div class="fit-option" data-val="5" onclick="setFit(5)"><div class="fit-radio"></div><span class="fit-label">Comfortable</span></div>
+        <div class="fit-option" data-val="6" onclick="setFit(6)"><div class="fit-radio"></div><span class="fit-label">Loose</span></div>
         <div class="fit-option" data-val="0" onclick="setFit(0)"><div class="fit-radio"></div><span class="fit-label">Not tried</span></div>
       </div>
     </div>
     <div class="field">
-      <label class="field-label">Note</label>
-      <textarea id="f-garment-note" rows="2" placeholder="Optional note about garment fit"></textarea>
+      <textarea id="f-garment-note" rows="2" placeholder="Fit notes"></textarea>
     </div>
   </div>
 
   <!-- Notes -->
   <div class="section">
     <div class="section-title">Notes</div>
-    <textarea id="f-notes" rows="3" placeholder="Free-text notes (optional)"></textarea>
+    <textarea id="f-notes" rows="3" placeholder="Anything else"></textarea>
   </div>
 
   <!-- Submit -->
@@ -1076,14 +1221,9 @@ textarea {
   <div class="setting-group">
     <label class="setting-label">Units</label>
     <div class="toggle-row">
-      <button class="toggle-btn active" id="unitMetric" onclick="setUnit('metric')">Metric (kg/cm)</button>
-      <button class="toggle-btn" id="unitImperial" onclick="setUnit('imperial')">Imperial (lb/in)</button>
+      <button class="toggle-btn" id="unitMetric" onclick="setUnit('metric')">Metric (kg/cm)</button>
+      <button class="toggle-btn active" id="unitImperial" onclick="setUnit('imperial')">Imperial (lb/in)</button>
     </div>
-  </div>
-
-  <div class="setting-group">
-    <label class="setting-label">Garment name</label>
-    <input type="text" id="s-garment-name" placeholder="e.g. Levi's 501 32" oninput="saveSettings()">
   </div>
 
   <div class="setting-group">
@@ -1092,7 +1232,7 @@ textarea {
   </div>
 
   <div class="section" style="margin-top:32px">
-    <div class="section-title">Backup &amp; Restore</div>
+    <div class="section-title">Backup &amp; restore</div>
     <div class="warning-banner">Browser storage can be cleared. Back up weekly after each check-in.</div>
     <button class="btn btn-secondary" onclick="exportBackup()">Download Backup</button>
     <button class="btn btn-secondary" onclick="document.getElementById('restoreInput').click()">Restore from Backup</button>
@@ -1100,7 +1240,7 @@ textarea {
   </div>
 
   <div class="section" style="margin-top:32px">
-    <div class="section-title">Danger Zone</div>
+    <div class="section-title">Danger zone</div>
     <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
   </div>
 </div>
@@ -1183,8 +1323,8 @@ function dbClear(store) {
 // App State
 // =====================================================================
 let settings = {
-  unit: 'metric',
-  garmentName: '',
+  unit: 'imperial',
+  garmentName: 'Size-27 jeans',
   weekStart: ''
 };
 
@@ -1199,7 +1339,7 @@ const FIT_LABELS = [
   'Cannot pull on',
   'Cannot fasten',
   'Partially fastens',
-  'Fully fastens but uncomfortable',
+  'Fully fastens, uncomfortable',
   'Comfortable',
   'Loose'
 ];
@@ -1219,7 +1359,6 @@ async function loadSettings() {
     settings = { ...settings, ...s.value };
   }
   if (!settings.weekStart) {
-    // Default to next Sunday
     const now = new Date();
     const day = now.getDay();
     const diff = day === 0 ? 0 : 7 - day;
@@ -1234,27 +1373,23 @@ function applySettings() {
   const wUnit = settings.unit === 'metric' ? 'kg' : 'lb';
   const lUnit = settings.unit === 'metric' ? 'cm' : 'in';
 
-  document.getElementById('weightUnitLabel').textContent = `(${wUnit})`;
+  document.getElementById('weightUnit').textContent = wUnit;
   ['waist','hips','chest','thigh','bicep','calf'].forEach(f => {
-    document.getElementById(f + 'UnitLabel').textContent = `(${lUnit})`;
+    document.querySelectorAll('.' + f + 'Unit').forEach(el => {
+      el.textContent = lUnit;
+    });
   });
   document.querySelectorAll('.strength-unit').forEach(el => {
-    el.textContent = `(${wUnit})`;
+    el.textContent = wUnit;
   });
 
   document.getElementById('unitMetric').classList.toggle('active', settings.unit === 'metric');
   document.getElementById('unitImperial').classList.toggle('active', settings.unit === 'imperial');
 
-  document.getElementById('s-garment-name').value = settings.garmentName || '';
   document.getElementById('s-week-start').value = settings.weekStart || '';
-
-  if (settings.garmentName) {
-    document.getElementById('f-garment-name').value = settings.garmentName;
-  }
 }
 
 async function saveSettings() {
-  settings.garmentName = document.getElementById('s-garment-name').value;
   settings.weekStart = document.getElementById('s-week-start').value;
   await dbPut('settings', { key: 'main', value: settings });
   applySettings();
@@ -1333,26 +1468,24 @@ async function clearDraft() {
 function gatherFormData() {
   const data = {};
 
-  // Measurements
   MEASUREMENT_FIELDS.forEach(f => {
     const v = document.getElementById('f-' + f).value;
     if (v !== '') data[f] = parseFloat(v);
   });
 
-  // Wearable
   WEARABLE_FIELDS.forEach(f => {
     const v = document.getElementById('f-' + f).value;
     if (v !== '') data[f] = parseFloat(v);
-    const n = document.getElementById('f-' + f + '-note').value;
-    if (n) data[f + 'Note'] = n;
   });
 
-  // Subjective
+  // Single wearable note
+  const wNote = document.getElementById('f-wearable-note').value;
+  if (wNote) data.wearableNote = wNote;
+
   SUBJECTIVE_FIELDS.forEach(f => {
     if (currentDraft[f] !== undefined) data[f] = currentDraft[f];
   });
 
-  // Strength
   STRENGTH_EXERCISES.forEach(ex => {
     const load = document.getElementById('f-' + ex + '-load').value;
     const sets = document.getElementById('f-' + ex + '-sets').value;
@@ -1366,21 +1499,17 @@ function gatherFormData() {
     }
   });
 
-  // Photos
   PHOTO_POSES.forEach(pose => {
     if (currentDraft['photo_' + pose]) {
       data['photo_' + pose] = currentDraft['photo_' + pose];
     }
   });
 
-  // Garment
-  const gName = document.getElementById('f-garment-name').value;
-  if (gName) data.garmentName = gName;
+  data.garmentName = settings.garmentName;
   if (currentDraft.garmentFit !== undefined) data.garmentFit = currentDraft.garmentFit;
   const gNote = document.getElementById('f-garment-note').value;
   if (gNote) data.garmentNote = gNote;
 
-  // Notes
   const notes = document.getElementById('f-notes').value;
   if (notes) data.notes = notes;
 
@@ -1398,8 +1527,18 @@ function populateForm(data) {
 
   WEARABLE_FIELDS.forEach(f => {
     if (data[f] !== undefined) document.getElementById('f-' + f).value = data[f];
-    if (data[f + 'Note']) document.getElementById('f-' + f + '-note').value = data[f + 'Note'];
   });
+
+  // Legacy: merge old per-field notes into single note
+  if (data.wearableNote) {
+    document.getElementById('f-wearable-note').value = data.wearableNote;
+  } else {
+    const legacyNotes = [];
+    if (data.hrNote) legacyNotes.push('HR: ' + data.hrNote);
+    if (data.hrvNote) legacyNotes.push('HRV: ' + data.hrvNote);
+    if (data.sleepNote) legacyNotes.push('Sleep: ' + data.sleepNote);
+    if (legacyNotes.length) document.getElementById('f-wearable-note').value = legacyNotes.join('; ');
+  }
 
   SUBJECTIVE_FIELDS.forEach(f => {
     if (data[f] !== undefined) {
@@ -1423,9 +1562,6 @@ function populateForm(data) {
     }
   });
 
-  if (data.garmentName) {
-    document.getElementById('f-garment-name').value = data.garmentName;
-  }
   if (data.garmentFit !== undefined) {
     currentDraft.garmentFit = data.garmentFit;
     updateFitUI(data.garmentFit);
@@ -1442,8 +1578,8 @@ function clearForm() {
   MEASUREMENT_FIELDS.forEach(f => { document.getElementById('f-' + f).value = ''; });
   WEARABLE_FIELDS.forEach(f => {
     document.getElementById('f-' + f).value = '';
-    document.getElementById('f-' + f + '-note').value = '';
   });
+  document.getElementById('f-wearable-note').value = '';
   SUBJECTIVE_FIELDS.forEach(f => {
     delete currentDraft[f];
     updateScaleUI(f, null);
@@ -1499,7 +1635,6 @@ function capturePhoto(pose) {
   currentPhotoTarget = pose;
   const input = document.getElementById('photoInput');
   input.value = '';
-  // Do not set capture attribute - let user choose camera or photo library
   input.removeAttribute('capture');
   input.click();
 }
@@ -1513,7 +1648,6 @@ function handlePhotoSelect(e) {
   if (!file || !currentPhotoTarget) return;
   const reader = new FileReader();
   reader.onload = function(ev) {
-    // Strip EXIF by drawing through canvas
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
@@ -1558,12 +1692,21 @@ function removePhoto(pose) {
 }
 
 // =====================================================================
-// Reference Values (previous week)
+// Reference Values (inline "last: X")
 // =====================================================================
 function showRefValues() {
+  // Find the most recent check-in that isn't the currently selected week
   const sorted = [...checkins].sort((a, b) => b.weekNum - a.weekNum);
-  const prev = sorted[0]; // most recent
-  if (!prev) return;
+  const prev = sorted.find(c => c.weekNum !== selectedWeekNum) || sorted[0];
+  if (!prev) {
+    // Clear all refs
+    MEASUREMENT_FIELDS.forEach(f => { document.getElementById('ref-' + f).textContent = ''; });
+    WEARABLE_FIELDS.forEach(f => { document.getElementById('ref-' + f).textContent = ''; });
+    SUBJECTIVE_FIELDS.forEach(f => { document.getElementById('ref-' + f).textContent = ''; });
+    STRENGTH_EXERCISES.forEach(ex => { document.getElementById('ref-' + ex).textContent = ''; });
+    document.getElementById('ref-garmentFit').textContent = '';
+    return;
+  }
 
   const wUnit = prev.unit === 'imperial' ? 'lb' : 'kg';
   const lUnit = prev.unit === 'imperial' ? 'in' : 'cm';
@@ -1572,7 +1715,7 @@ function showRefValues() {
     const el = document.getElementById('ref-' + f);
     if (prev[f] !== undefined) {
       const unit = f === 'weight' ? wUnit : lUnit;
-      el.textContent = `Previous: ${prev[f]} ${unit}`;
+      el.textContent = `last: ${prev[f]} ${unit}`;
     } else {
       el.textContent = '';
     }
@@ -1582,7 +1725,7 @@ function showRefValues() {
   WEARABLE_FIELDS.forEach(f => {
     const el = document.getElementById('ref-' + f);
     if (prev[f] !== undefined) {
-      el.textContent = `Previous: ${prev[f]} ${wLabels[f]}`;
+      el.textContent = `last: ${prev[f]} ${wLabels[f]}`;
     } else {
       el.textContent = '';
     }
@@ -1591,7 +1734,7 @@ function showRefValues() {
   SUBJECTIVE_FIELDS.forEach(f => {
     const el = document.getElementById('ref-' + f);
     if (prev[f] !== undefined) {
-      el.textContent = `Previous: ${prev[f]}/5`;
+      el.textContent = `Last: ${prev[f]}/5`;
     } else {
       el.textContent = '';
     }
@@ -1601,7 +1744,7 @@ function showRefValues() {
     const el = document.getElementById('ref-' + ex);
     if (prev[ex]) {
       const p = prev[ex];
-      el.textContent = `Previous: ${p.load || '-'}${wUnit} x ${p.sets || '-'}s x ${p.reps || '-'}r`;
+      el.textContent = `Last: ${p.load || '-'}${wUnit} x ${p.sets || '-'}s x ${p.reps || '-'}r`;
     } else {
       el.textContent = '';
     }
@@ -1609,7 +1752,7 @@ function showRefValues() {
 
   const gfEl = document.getElementById('ref-garmentFit');
   if (prev.garmentFit !== undefined) {
-    gfEl.textContent = `Previous: ${FIT_LABELS[prev.garmentFit]}`;
+    gfEl.textContent = `Last: ${FIT_LABELS[prev.garmentFit]}`;
   } else {
     gfEl.textContent = '';
   }
@@ -1623,13 +1766,12 @@ let selectedWeekNum = null;
 function populateWeekSelector() {
   const sel = document.getElementById('weekSelector');
   const currentWeek = getWeekNum();
-  // Show weeks 1 through current week + allow one ahead
   const maxWeek = currentWeek + 1;
   let html = '';
   for (let w = 1; w <= maxWeek; w++) {
     const dateStr = formatDateShort(getWeekStartDate(w));
     const isCurrent = (w === currentWeek);
-    html += `<option value="${w}"${isCurrent ? ' selected' : ''}>Week ${w} — ${dateStr}${isCurrent ? ' (current)' : ''}</option>`;
+    html += `<option value="${w}"${isCurrent ? ' selected' : ''}>Week ${w} \u2014 ${dateStr}${isCurrent ? ' (current)' : ''}</option>`;
   }
   sel.innerHTML = html;
   selectedWeekNum = currentWeek;
@@ -1638,7 +1780,6 @@ function populateWeekSelector() {
 function onWeekSelectorChange() {
   const sel = document.getElementById('weekSelector');
   selectedWeekNum = parseInt(sel.value);
-  // Clear form and load existing data for the selected week if any
   clearForm();
   clearDraft();
   const existing = checkins.find(c => c.weekNum === selectedWeekNum);
@@ -1651,9 +1792,8 @@ function onWeekSelectorChange() {
     dupWarn.classList.remove('visible');
     document.getElementById('submitBtn').textContent = 'Submit Check-in';
   }
-  // Update label
   document.getElementById('currentWeekLabel').textContent =
-    `Selected: Week ${selectedWeekNum} (starting ${formatDateShort(getWeekStartDate(selectedWeekNum))})`;
+    `Week ${selectedWeekNum} \u2014 ${formatDateShort(getWeekStartDate(selectedWeekNum))}`;
   showRefValues();
 }
 
@@ -1669,21 +1809,18 @@ async function submitCheckin() {
   data.timestamp = new Date().toISOString();
   data.weekStartDate = formatDateISO(weekStart);
 
-  // Persist garment name to settings
   if (data.garmentName && data.garmentName !== settings.garmentName) {
     settings.garmentName = data.garmentName;
-    document.getElementById('s-garment-name').value = data.garmentName;
     await saveSettings();
   }
 
   await dbPut('checkins', data);
   await clearDraft();
 
-  // Reload checkins
   checkins = await dbGetAll('checkins');
   checkins.sort((a, b) => b.weekNum - a.weekNum);
 
-  showToast('Check-in saved for Week ' + weekNum);
+  showToast('Week ' + weekNum + ' saved');
   clearForm();
   loadCheckinPage();
 }
@@ -1694,15 +1831,13 @@ async function submitCheckin() {
 async function loadCheckinPage() {
   populateWeekSelector();
   const weekNum = selectedWeekNum || getWeekNum();
-  document.getElementById('currentWeekLabel').textContent = `Selected: Week ${weekNum} (starting ${formatDateShort(getWeekStartDate(weekNum))})`;
+  document.getElementById('currentWeekLabel').textContent = `Week ${weekNum} \u2014 ${formatDateShort(getWeekStartDate(weekNum))}`;
 
-  // Check for existing check-in this week
   const existing = checkins.find(c => c.weekNum === weekNum);
   const dupWarn = document.getElementById('dupWarning');
   if (existing) {
     dupWarn.classList.add('visible');
     document.getElementById('submitBtn').textContent = 'Update Check-in';
-    // If no draft, populate from existing
     const draft = await dbGet('draft', 'current');
     if (!draft || !draft.value || Object.keys(draft.value).length === 0) {
       populateForm(existing);
@@ -1713,11 +1848,6 @@ async function loadCheckinPage() {
   }
 
   showRefValues();
-
-  // Garment name from settings
-  if (settings.garmentName && !document.getElementById('f-garment-name').value) {
-    document.getElementById('f-garment-name').value = settings.garmentName;
-  }
 }
 
 // =====================================================================
@@ -1726,7 +1856,7 @@ async function loadCheckinPage() {
 function renderHistory() {
   const container = document.getElementById('historyContent');
   if (checkins.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#128203;</div><p>No check-ins yet.</p><p class="text-sm text-muted">Complete your first check-in to see it here.</p></div>';
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-heading">No check-ins yet</div><p class="text-sm text-muted">Complete your first check-in to see it here.</p></div>';
     return;
   }
 
@@ -1739,7 +1869,7 @@ function renderHistory() {
     html += `<li class="history-item" onclick="showDetail(${c.weekNum})">
       <div class="history-week">Week ${c.weekNum}</div>
       <div class="history-date">${formatDateShort(c.weekStartDate || c.timestamp)}</div>
-      ${summary.length ? `<div class="history-summary">${summary.join(' &middot; ')}</div>` : ''}
+      ${summary.length ? `<div class="history-summary">${summary.join(' \u00B7 ')}</div>` : ''}
     </li>`;
   });
   html += '</ul>';
@@ -1760,7 +1890,6 @@ function showDetail(weekNum) {
 
   let html = `<div style="margin-bottom:8px;color:var(--text-secondary);font-size:13px;">${formatDateShort(c.weekStartDate || c.timestamp)}</div>`;
 
-  // Measurements
   const measFields = [
     ['weight','Weight',wUnit],['waist','Waist',lUnit],['hips','Hips',lUnit],
     ['chest','Chest',lUnit],['thigh','Thigh',lUnit],['bicep','Bicep',lUnit],['calf','Calf',lUnit]
@@ -1774,22 +1903,30 @@ function showDetail(weekNum) {
     html += '</div>';
   }
 
-  // Wearable
-  const wearLabels = { hr: ['Avg HR during sleep', 'bpm'], hrv: ['Avg HRV', 'ms'], sleep: ['Avg hours of sleep', 'hrs'] };
+  const wearLabels = { hr: ['HR (sleep avg)', 'bpm'], hrv: ['HRV', 'ms'], sleep: ['Sleep', 'hrs'] };
   const wearRows = WEARABLE_FIELDS.filter(f => c[f] !== undefined);
   if (wearRows.length) {
     html += '<div class="detail-section"><div class="detail-section-title">Wearable Data</div>';
     wearRows.forEach(f => {
       const [label, unit] = wearLabels[f];
       html += `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-value">${c[f]} ${unit}</span></div>`;
-      if (c[f + 'Note']) {
-        html += `<div style="font-size:12px;color:var(--text-secondary);padding-left:8px;margin-bottom:4px;">Note: ${escapeHtml(c[f + 'Note'])}</div>`;
-      }
     });
+    if (c.wearableNote) {
+      html += `<div style="font-size:12px;color:var(--text-secondary);padding-left:8px;margin-top:4px;">${escapeHtml(c.wearableNote)}</div>`;
+    }
+    // Legacy per-field notes
+    if (!c.wearableNote) {
+      const legacyNotes = [];
+      if (c.hrNote) legacyNotes.push('HR: ' + c.hrNote);
+      if (c.hrvNote) legacyNotes.push('HRV: ' + c.hrvNote);
+      if (c.sleepNote) legacyNotes.push('Sleep: ' + c.sleepNote);
+      if (legacyNotes.length) {
+        html += `<div style="font-size:12px;color:var(--text-secondary);padding-left:8px;margin-top:4px;">${escapeHtml(legacyNotes.join('; '))}</div>`;
+      }
+    }
     html += '</div>';
   }
 
-  // Subjective
   const subjLabels = { sleepQuality: 'Sleep quality', soreness: 'Soreness', nutrition: 'Nutrition adherence' };
   const subjRows = SUBJECTIVE_FIELDS.filter(f => c[f] !== undefined);
   if (subjRows.length) {
@@ -1800,7 +1937,6 @@ function showDetail(weekNum) {
     html += '</div>';
   }
 
-  // Strength
   const strLabels = { sumo: 'Sumo Deadlift', squat: 'Back Squat' };
   const strRows = STRENGTH_EXERCISES.filter(ex => c[ex]);
   if (strRows.length) {
@@ -1812,7 +1948,6 @@ function showDetail(weekNum) {
     html += '</div>';
   }
 
-  // Photos
   const hasPhotos = PHOTO_POSES.some(p => c['photo_' + p]);
   if (hasPhotos) {
     html += '<div class="detail-section"><div class="detail-section-title">Photos</div><div class="detail-photos">';
@@ -1827,21 +1962,17 @@ function showDetail(weekNum) {
     html += '</div></div>';
   }
 
-  // Garment
   if (c.garmentFit !== undefined || c.garmentName) {
-    html += '<div class="detail-section"><div class="detail-section-title">Garment Benchmark</div>';
-    if (c.garmentName) html += `<div class="detail-row"><span class="detail-label">Garment</span><span class="detail-value">${escapeHtml(c.garmentName)}</span></div>`;
+    html += '<div class="detail-section"><div class="detail-section-title">Size-27 Jeans</div>';
     if (c.garmentFit !== undefined) html += `<div class="detail-row"><span class="detail-label">Fit</span><span class="detail-value">${FIT_LABELS[c.garmentFit]}</span></div>`;
     if (c.garmentNote) html += `<div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(c.garmentNote)}</div>`;
     html += '</div>';
   }
 
-  // Notes
   if (c.notes) {
     html += `<div class="detail-section"><div class="detail-section-title">Notes</div><div style="font-size:14px;white-space:pre-wrap;">${escapeHtml(c.notes)}</div></div>`;
   }
 
-  // Export buttons
   html += `<div class="detail-section">
     <div class="share-btns">
       <button class="btn btn-secondary btn-sm" onclick="exportForCoach(${c.weekNum})">Export for Coach</button>
@@ -1852,7 +1983,6 @@ function showDetail(weekNum) {
   document.getElementById('historyDetailContent').innerHTML = html;
 }
 
-// Fix fullscreen for detail photos - store data properly
 function openFullscreenFromDetail(weekNum, pose) {
   const c = checkins.find(x => x.weekNum === weekNum);
   if (!c || !c['photo_' + pose]) return;
@@ -1900,7 +2030,6 @@ function renderPhotoComparison() {
 }
 
 function openFullscreen(src, label, weekNum, pose) {
-  // If called with weekNum and pose, fetch from checkins
   if (weekNum && pose) {
     const c = checkins.find(x => x.weekNum === weekNum);
     if (c && c['photo_' + pose]) {
@@ -1923,31 +2052,28 @@ function renderReview() {
   const container = document.getElementById('reviewContent');
 
   if (checkins.length < 2) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#128202;</div><p>Need at least 2 check-ins for review.</p><p class="text-sm text-muted">Complete more check-ins to see trends.</p></div>';
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-heading">Not enough data for review</div><p class="text-sm text-muted">Complete at least 2 check-ins to see trends here.</p></div>';
     return;
   }
 
   const sorted = [...checkins].sort((a, b) => a.weekNum - b.weekNum);
-  // Take last 4 (or fewer)
   const recent = sorted.slice(-4);
   const first = recent[0];
   const last = recent[recent.length - 1];
 
   let html = '';
 
-  // Period header
   html += `<div class="section"><div class="section-title">Period</div>
-    <p class="text-sm">Weeks ${first.weekNum}&ndash;${last.weekNum} (${recent.length} of 4 check-ins available)</p></div>`;
+    <p class="text-sm">Weeks ${first.weekNum}\u2013${last.weekNum} (${recent.length} of 4 check-ins available)</p></div>`;
 
   const wUnit = settings.unit === 'imperial' ? 'lb' : 'kg';
   const lUnit = settings.unit === 'imperial' ? 'in' : 'cm';
 
-  // Helper: direction arrow
   function arrow(a, b) {
     if (a == null || b == null) return '';
-    if (b > a) return ' &#8593;';
-    if (b < a) return ' &#8595;';
-    return ' &#8594;';
+    if (b > a) return ' \u2191';
+    if (b < a) return ' \u2193';
+    return ' \u2192';
   }
 
   function changeStr(a, b) {
@@ -1957,7 +2083,6 @@ function renderReview() {
     return ` (${sign}${Math.round(diff * 10) / 10})`;
   }
 
-  // Measurements
   const measLabels = {weight:['Weight',wUnit],waist:['Waist',lUnit],hips:['Hips',lUnit],chest:['Chest',lUnit],thigh:['Thigh',lUnit],bicep:['Bicep',lUnit],calf:['Calf',lUnit]};
   const measTracked = MEASUREMENT_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
   if (measTracked.length) {
@@ -1965,8 +2090,7 @@ function renderReview() {
     measTracked.forEach(f => {
       const [label, unit] = measLabels[f];
       const fVal = first[f], lVal = last[f];
-      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} ${unit} &rarr; ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
-      // Mini table
+      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} ${unit} \u2192 ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
       html += '<table class="review-table"><tr><th>Week</th>';
       recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
       html += '</tr><tr><td>' + label + '</td>';
@@ -1976,15 +2100,14 @@ function renderReview() {
     html += '</div>';
   }
 
-  // Wearable
-  const wearLabels2 = {hr:['Avg HR (sleep)','bpm'],hrv:['Avg HRV','ms'],sleep:['Avg Sleep','hrs']};
+  const wearLabels2 = {hr:['HR (sleep avg)','bpm'],hrv:['HRV','ms'],sleep:['Sleep','hrs']};
   const wearTracked = WEARABLE_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
   if (wearTracked.length) {
-    html += '<div class="section"><div class="section-title">Wearable Trends</div>';
+    html += '<div class="section"><div class="section-title">Wearable trends</div>';
     wearTracked.forEach(f => {
       const [label, unit] = wearLabels2[f];
       const fVal = first[f], lVal = last[f];
-      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} &rarr; ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
+      html += `<div class="review-change">${label}: ${fVal !== undefined ? fVal : '?'} \u2192 ${lVal !== undefined ? lVal : '?'} ${unit}${changeStr(fVal, lVal)}${arrow(fVal, lVal)}</div>`;
       html += '<table class="review-table"><tr><th>Week</th>';
       recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
       html += '</tr><tr><td>' + label + '</td>';
@@ -1994,14 +2117,13 @@ function renderReview() {
     html += '</div>';
   }
 
-  // Subjective
   const subjLabels2 = {sleepQuality:'Sleep quality',soreness:'Soreness',nutrition:'Nutrition adherence'};
   const subjTracked = SUBJECTIVE_FIELDS.filter(f => recent.some(c => c[f] !== undefined));
   if (subjTracked.length) {
-    html += '<div class="section"><div class="section-title">Subjective Trends</div>';
+    html += '<div class="section"><div class="section-title">Subjective trends</div>';
     subjTracked.forEach(f => {
       const fVal = first[f], lVal = last[f];
-      html += `<div class="review-change">${subjLabels2[f]}: ${fVal !== undefined ? fVal : '?'} &rarr; ${lVal !== undefined ? lVal : '?'}${arrow(fVal, lVal)}</div>`;
+      html += `<div class="review-change">${subjLabels2[f]}: ${fVal !== undefined ? fVal : '?'} \u2192 ${lVal !== undefined ? lVal : '?'}${arrow(fVal, lVal)}</div>`;
       html += '<table class="review-table"><tr><th>Week</th>';
       recent.forEach(c => { html += `<th>W${c.weekNum}</th>`; });
       html += '</tr><tr><td>' + subjLabels2[f] + '</td>';
@@ -2011,7 +2133,6 @@ function renderReview() {
     html += '</div>';
   }
 
-  // Strength
   const strLabels2 = {sumo:'Sumo Deadlift',squat:'Back Squat'};
   const strTracked = STRENGTH_EXERCISES.filter(ex => recent.some(c => c[ex]));
   if (strTracked.length) {
@@ -2022,9 +2143,9 @@ function renderReview() {
       const lVol = lS ? (lS.load||0) * (lS.sets||0) * (lS.reps||0) : null;
       const fStr = fS ? `${fS.load||'-'} x ${fS.sets||'-'}s x ${fS.reps||'-'}r` : '?';
       const lStr = lS ? `${lS.load||'-'} x ${lS.sets||'-'}s x ${lS.reps||'-'}r` : '?';
-      html += `<div class="review-change">${strLabels2[ex]}: ${fStr} &rarr; ${lStr}`;
+      html += `<div class="review-change">${strLabels2[ex]}: ${fStr} \u2192 ${lStr}`;
       if (fVol != null && lVol != null) {
-        html += ` (volume: ${fVol} &rarr; ${lVol}${arrow(fVol, lVol)})`;
+        html += ` (volume: ${fVol} \u2192 ${lVol}${arrow(fVol, lVol)})`;
       }
       html += '</div>';
       html += '<table class="review-table"><tr><th>Week</th>';
@@ -2040,16 +2161,15 @@ function renderReview() {
     html += '</div>';
   }
 
-  // Garment Fit
   const garmentTracked = recent.filter(c => c.garmentFit !== undefined);
   if (garmentTracked.length) {
-    html += '<div class="section"><div class="section-title">Garment Fit</div>';
+    html += '<div class="section"><div class="section-title">Size-27 jeans</div>';
     const fFit = first.garmentFit, lFit = last.garmentFit;
     const fLabel = fFit !== undefined ? FIT_LABELS[fFit] : '?';
     const lLabel = lFit !== undefined ? FIT_LABELS[lFit] : '?';
-    html += `<div class="review-change">${fLabel} &rarr; ${lLabel}`;
+    html += `<div class="review-change">${fLabel} \u2192 ${lLabel}`;
     if (fFit !== undefined && lFit !== undefined && fFit !== lFit) {
-      html += ` (${fFit} &rarr; ${lFit}${arrow(fFit, lFit)})`;
+      html += ` (${fFit} \u2192 ${lFit}${arrow(fFit, lFit)})`;
     }
     html += '</div>';
     html += '<table class="review-table"><tr><th>Week</th>';
@@ -2060,17 +2180,15 @@ function renderReview() {
     html += '</div>';
   }
 
-  // Missing data
   const allWeeks = [];
   for (let w = first.weekNum; w <= last.weekNum; w++) allWeeks.push(w);
   const checkedWeeks = recent.map(c => c.weekNum);
   const missing = allWeeks.filter(w => !checkedWeeks.includes(w));
   if (missing.length) {
-    html += `<div class="section"><div class="section-title">Missing Data</div>
+    html += `<div class="section"><div class="section-title">Missing data</div>
       <p class="text-sm text-muted">Skipped weeks: ${missing.join(', ')}</p></div>`;
   }
 
-  // Check for unfilled fields
   const unfilledFields = [];
   MEASUREMENT_FIELDS.forEach(f => {
     if (recent.some(c => c[f] === undefined)) unfilledFields.push(f);
@@ -2079,10 +2197,9 @@ function renderReview() {
     html += `<p class="text-sm text-muted mb-16">Fields with gaps: ${unfilledFields.join(', ')}</p>`;
   }
 
-  // Photo comparison buttons
   const hasAnyPhotos = checkins.some(c => PHOTO_POSES.some(p => c['photo_' + p]));
   if (hasAnyPhotos) {
-    html += '<div class="section"><div class="section-title">Photo Comparison</div>';
+    html += '<div class="section"><div class="section-title">Photo comparison</div>';
     PHOTO_POSES.forEach(p => {
       const count = checkins.filter(c => c['photo_' + p]).length;
       if (count > 0) {
@@ -2105,11 +2222,10 @@ function exportForCoach(weekNum) {
   const wUnit = c.unit === 'imperial' ? 'lb' : 'kg';
   const lUnit = c.unit === 'imperial' ? 'in' : 'cm';
 
-  let text = `Form Check-in - Week ${c.weekNum}\n`;
+  let text = `Form Check-in \u2014 Week ${c.weekNum}\n`;
   text += `Date: ${formatDateShort(c.weekStartDate || c.timestamp)}\n`;
   text += `${'='.repeat(30)}\n\n`;
 
-  // Measurements
   const measLabels = {weight:['Weight',wUnit],waist:['Waist',lUnit],hips:['Hips',lUnit],chest:['Chest',lUnit],thigh:['Thigh',lUnit],bicep:['Bicep',lUnit],calf:['Calf',lUnit]};
   const measEntries = MEASUREMENT_FIELDS.filter(f => c[f] !== undefined);
   if (measEntries.length) {
@@ -2121,20 +2237,18 @@ function exportForCoach(weekNum) {
     text += '\n';
   }
 
-  // Wearable
-  const wearLabels = {hr:['Avg HR during sleep','bpm'],hrv:['Avg HRV','ms'],sleep:['Avg hours of sleep','hrs']};
+  const wearLabels = {hr:['HR (sleep avg)','bpm'],hrv:['HRV','ms'],sleep:['Sleep','hrs']};
   const wearEntries = WEARABLE_FIELDS.filter(f => c[f] !== undefined);
   if (wearEntries.length) {
     text += 'WEARABLE DATA\n';
     wearEntries.forEach(f => {
       const [label, unit] = wearLabels[f];
       text += `  ${label}: ${c[f]} ${unit}\n`;
-      if (c[f + 'Note']) text += `    Note: ${c[f + 'Note']}\n`;
     });
+    if (c.wearableNote) text += `  Note: ${c.wearableNote}\n`;
     text += '\n';
   }
 
-  // Subjective
   const subjLabels = {sleepQuality:'Sleep quality',soreness:'Soreness between training days',nutrition:'Nutrition adherence'};
   const subjEntries = SUBJECTIVE_FIELDS.filter(f => c[f] !== undefined);
   if (subjEntries.length) {
@@ -2145,22 +2259,19 @@ function exportForCoach(weekNum) {
     text += '\n';
   }
 
-  // Notes
   if (c.notes) {
     text += `NOTES\n  ${c.notes}\n\n`;
   }
 
   if (navigator.share) {
     navigator.share({
-      title: `Form - Week ${c.weekNum}`,
+      title: `Form \u2014 Week ${c.weekNum}`,
       text: text
     }).catch(() => {});
   } else {
-    // Fallback: copy to clipboard
     navigator.clipboard.writeText(text).then(() => {
       showToast('Copied to clipboard');
     }).catch(() => {
-      // Final fallback: show in alert
       prompt('Copy this text:', text);
     });
   }
@@ -2192,7 +2303,7 @@ async function sharePhotos(weekNum) {
   if (navigator.canShare && navigator.canShare({ files })) {
     navigator.share({
       files: files,
-      title: `Form Photos - Week ${weekNum}`
+      title: `Form Photos \u2014 Week ${weekNum}`
     }).catch(() => {});
   } else {
     showToast('Photo sharing not supported on this device');
@@ -2242,7 +2353,6 @@ async function importBackup(event) {
     return;
   }
 
-  // Validate structure
   if (!backup.version || !backup.checkins || !Array.isArray(backup.checkins)) {
     showToast('Invalid backup format');
     return;
@@ -2254,26 +2364,22 @@ async function importBackup(event) {
   }
 
   try {
-    // Clear existing
     await dbClear('checkins');
 
-    // Import check-ins
     for (const c of backup.checkins) {
       await dbPut('checkins', c);
     }
 
-    // Import settings
     if (backup.settings) {
       settings = { ...settings, ...backup.settings };
       await dbPut('settings', { key: 'main', value: settings });
     }
 
-    // Reload
     checkins = await dbGetAll('checkins');
     checkins.sort((a, b) => b.weekNum - a.weekNum);
     applySettings();
     loadCheckinPage();
-    showToast('Backup restored successfully');
+    showToast('Backup restored');
   } catch (e) {
     showToast('Error restoring backup');
     console.error(e);
@@ -2290,7 +2396,7 @@ async function clearAllData() {
   await dbClear('draft');
   await dbClear('settings');
 
-  settings = { unit: 'metric', garmentName: '', weekStart: '' };
+  settings = { unit: 'imperial', garmentName: 'Size-27 jeans', weekStart: '' };
   checkins = [];
   currentDraft = {};
   clearForm();
